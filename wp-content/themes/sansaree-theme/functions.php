@@ -245,6 +245,43 @@ function sansaree_theme_scripts()
 				true
 			);
 		}
+
+		if ((function_exists('is_shop') && is_shop()) || (function_exists('is_product_taxonomy') && is_product_taxonomy())) {
+			wp_enqueue_style(
+				'sansaree-shop-css',
+				get_stylesheet_directory_uri() . '/css/shop.css',
+				array('sansaree-styles'),
+				_S_VERSION
+			);
+			wp_enqueue_script(
+				'sansaree-nouislider',
+				get_stylesheet_directory_uri() . '/js/nouislider.min.js',
+				array(),
+				_S_VERSION,
+				true
+			);
+			wp_enqueue_script(
+				'sansaree-shop-archive',
+				get_stylesheet_directory_uri() . '/js/shop-archive.js',
+				array('jquery', 'sansaree-nouislider'),
+				_S_VERSION,
+				true
+			);
+			wp_enqueue_script(
+				'sansaree-quick-add',
+				get_stylesheet_directory_uri() . '/js/quick-add.js',
+				array('jquery', 'sansaree-main'),
+				_S_VERSION,
+				true
+			);
+			wp_enqueue_script(
+				'sansaree-quick-view',
+				get_stylesheet_directory_uri() . '/js/quick-view.js',
+				array('jquery', 'sansaree-main', 'sansaree-swiper-js'),
+				_S_VERSION,
+				true
+			);
+		}
 	}
 }
 add_action('wp_enqueue_scripts', 'sansaree_theme_scripts');
@@ -1021,6 +1058,136 @@ function sansaree_remove_product_tabs( $tabs ) {
 	return $tabs;
 }
 add_filter( 'woocommerce_product_tabs', 'sansaree_remove_product_tabs', 98 );
+
+/**
+ * Remove default WooCommerce shop loop chrome on Shop and Product Archive pages
+ * because archive-product.php renders the themed equivalents.
+ */
+function sansaree_customize_shop_archive_hooks() {
+	if ( ( function_exists( 'is_shop' ) && is_shop() ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) ) {
+		remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+		remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
+		remove_action( 'woocommerce_before_shop_loop', 'woocommerce_result_count', 20 );
+		remove_action( 'woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30 );
+	}
+}
+add_action( 'wp', 'sansaree_customize_shop_archive_hooks' );
+
+/**
+ * Get the minimum and maximum product prices across published catalog products.
+ *
+ * @return array{min:int,max:int}
+ */
+function sansaree_get_shop_price_bounds() {
+	$cached = get_transient( 'sansaree_shop_price_bounds' );
+	if ( is_array( $cached ) && isset( $cached['min'], $cached['max'] ) ) {
+		return $cached;
+	}
+
+	global $wpdb;
+	$table = $wpdb->prefix . 'wc_product_meta_lookup';
+	$row   = $wpdb->get_row(
+		"SELECT FLOOR(MIN(min_price)) AS min_p, CEIL(MAX(max_price)) AS max_p
+		 FROM {$table} AS lookup
+		 INNER JOIN {$wpdb->posts} AS posts ON posts.ID = lookup.product_id
+		 WHERE posts.post_type = 'product' AND posts.post_status = 'publish' AND lookup.min_price > 0"
+	);
+
+	$bounds = array(
+		'min' => ( $row && null !== $row->min_p ) ? (int) $row->min_p : 0,
+		'max' => ( $row && null !== $row->max_p ) ? max( 100, (int) $row->max_p ) : 50000,
+	);
+
+	set_transient( 'sansaree_shop_price_bounds', $bounds, HOUR_IN_SECONDS );
+	return $bounds;
+}
+
+/**
+ * Apply Sansaree offcanvas filter parameters to the main WooCommerce shop query.
+ *
+ * Supports filter_cat[], filter_stock, on_sale, and dynamic filter_<attribute>[].
+ * Native WooCommerce query vars (orderby, min_price, max_price, s, paged) remain handled by WC.
+ *
+ * @param WP_Query $query Main query instance.
+ */
+function sansaree_shop_filter_query( $query ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+
+	if ( ! ( $query->is_post_type_archive( 'product' ) || $query->is_tax( get_object_taxonomies( 'product' ) ) ) ) {
+		return;
+	}
+
+	$tax_query  = (array) $query->get( 'tax_query' );
+	$meta_query = (array) $query->get( 'meta_query' );
+
+	// Category filter (filter_cat[]).
+	if ( ! empty( $_GET['filter_cat'] ) ) {
+		$cats = array_filter( array_map( 'sanitize_title', (array) wp_unslash( $_GET['filter_cat'] ) ) );
+		if ( ! empty( $cats ) ) {
+			$tax_query[] = array(
+				'taxonomy' => 'product_cat',
+				'field'    => 'slug',
+				'terms'    => $cats,
+				'operator' => 'IN',
+			);
+		}
+	}
+
+	// Product attribute filters (filter_<attribute>[]).
+	if ( function_exists( 'wc_get_attribute_taxonomies' ) ) {
+		foreach ( wc_get_attribute_taxonomies() as $tax ) {
+			$param_key = 'filter_' . $tax->attribute_name;
+			if ( ! empty( $_GET[ $param_key ] ) ) {
+				$raw_vals = is_array( $_GET[ $param_key ] )
+					? wp_unslash( $_GET[ $param_key ] )
+					: explode( ',', sanitize_text_field( wp_unslash( $_GET[ $param_key ] ) ) );
+				$slugs = array_filter( array_map( 'sanitize_title', (array) $raw_vals ) );
+				if ( ! empty( $slugs ) ) {
+					$tax_query[] = array(
+						'taxonomy' => wc_attribute_taxonomy_name( $tax->attribute_name ),
+						'field'    => 'slug',
+						'terms'    => $slugs,
+						'operator' => 'IN',
+					);
+				}
+			}
+		}
+	}
+
+	// Stock availability filter.
+	if ( ! empty( $_GET['filter_stock'] ) ) {
+		$stock_status = sanitize_key( wp_unslash( $_GET['filter_stock'] ) );
+		if ( in_array( $stock_status, array( 'instock', 'outofstock' ), true ) ) {
+			$meta_query[] = array(
+				'key'     => '_stock_status',
+				'value'   => $stock_status,
+				'compare' => '=',
+			);
+		}
+	}
+
+	// On-sale filter.
+	if ( ! empty( $_GET['on_sale'] ) && function_exists( 'wc_get_product_ids_on_sale' ) ) {
+		$sale_ids = wc_get_product_ids_on_sale();
+		$sale_ids = ! empty( $sale_ids ) ? $sale_ids : array( 0 );
+		$existing_post_in = (array) $query->get( 'post__in' );
+		if ( ! empty( $existing_post_in ) ) {
+			$sale_ids = array_values( array_intersect( $existing_post_in, $sale_ids ) );
+			$sale_ids = ! empty( $sale_ids ) ? $sale_ids : array( 0 );
+		}
+		$query->set( 'post__in', $sale_ids );
+	}
+
+	if ( ! empty( $tax_query ) ) {
+		$query->set( 'tax_query', $tax_query );
+	}
+	if ( ! empty( $meta_query ) ) {
+		$query->set( 'meta_query', $meta_query );
+	}
+}
+add_action( 'pre_get_posts', 'sansaree_shop_filter_query' );
 
 
 

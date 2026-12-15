@@ -1,0 +1,184 @@
+/**
+ * Sansaree Shop & Product Archive Styles
+ */
+
+/* Page Title Banner (clean gradient fallback without missing bg image) */
+.tf-page-title.sansaree-shop-page-title {
+    background-image: none;
+    background-color: #f6f6f6;
+    border-bottom: 1px solid #ebebeb;
+}
+
+.sansaree-archive-description {
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    color: var(--text, #545454);
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.sansaree-archive-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* Sold Out badge */
+.card-product .on-sale-item.sold-out-badge {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+/* Price formatting inside product card */
+.card-product .card-product-info .price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-product .card-product-info .price del {
+    color: #888888;
+    font-weight: 400;
+}
+
+.card-product .card-product-info .price ins {
+    text-decoration: none;
+}
+
+/* Hide list-only elements in grid view */
+.sansaree-list-only {
+    display: none;
+}
+
+/* List layout overrides on single #gridLayout container */
+#gridLayout.tf-list-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#gridLayout.tf-list-layout .card-product.list-layout {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+#gridLayout.tf-list-layout .card-product.list-layout .sansaree-list-only {
+    display: block;
+}
+
+#gridLayout.tf-list-layout .card-product.list-layout .sansaree-list-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+#gridLayout.tf-list-layout .card-product.list-layout .description {
+    margin-top: 10px;
+    margin-bottom: 0;
+    color: #545454;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+#gridLayout.tf-list-layout .card-product.list-layout .card-product-wrapper .list-product-btn {
+    display: none;
+}
+
+/* Sorting dropdown links */
+.tf-dropdown-sort .dropdown-menu .select-item {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Hide Filter and Sorting controls for now */
+.tf-shop-control {
+    display: flex;
+    justify-content: center;
+}
+
+.tf-shop-control .tf-control-filter,
+.tf-shop-control .tf-control-sorting {
+    display: none !important;
+}
+
+/* Meta filter bar */
+.meta-filter-shop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.meta-filter-shop #applied-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.meta-filter-shop .filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border: 1px solid #ebebeb;
+    border-radius: 3px;
+    font-size: 13px;
+    color: #111111;
+    background-color: #ffffff;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.meta-filter-shop .filter-tag:hover {
+    border-color: #111111;
+}
+
+.meta-filter-shop .filter-tag .remove-tag {
+    font-size: 10px;
+}
+
+.meta-filter-shop .remove-all-filters {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #111111;
+    text-decoration: underline;
+    margin-left: 4px;
+}
+
+/* Offcanvas Filter Drawer */
+.canvas-filter .sansaree-filter-actions {
+    position: sticky;
+    bottom: 0;
+    background: #ffffff;
+    padding-top: 16px;
+    padding-bottom: 8px;
+    border-top: 1px solid #ebebeb;
+    z-index: 2;
+}
+
+.canvas-filter .widget-price .noUi-target {
+    margin-top: 10px;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 767px) {
+    #gridLayout.tf-list-layout .card-product.list-layout {
+        flex-direction: column;
+    }
+
+    #gridLayout.tf-list-layout .card-product.list-layout .card-product-wrapper {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #gridLayout.tf-list-layout .card-product.list-layout .card-product-info {
+        max-width: 100%;
+    }
+}
