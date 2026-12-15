@@ -282,6 +282,22 @@ function sansaree_theme_scripts()
 				true
 			);
 		}
+
+		if (function_exists('is_cart') && is_cart()) {
+			wp_enqueue_style(
+				'sansaree-cart-css',
+				get_stylesheet_directory_uri() . '/css/cart.css',
+				array('sansaree-styles'),
+				_S_VERSION
+			);
+			wp_enqueue_script(
+				'sansaree-cart-page',
+				get_stylesheet_directory_uri() . '/js/cart-page.js',
+				array('jquery'),
+				_S_VERSION,
+				true
+			);
+		}
 	}
 }
 add_action('wp_enqueue_scripts', 'sansaree_theme_scripts');

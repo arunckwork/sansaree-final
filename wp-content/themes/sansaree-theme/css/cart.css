@@ -1,0 +1,788 @@
+/* ==========================================================================
+   Sansaree Theme — WooCommerce Cart Page Styles
+   Uses theme design tokens from css/styles.css while preserving all
+   native WooCommerce Cart (classic shortcode & Cart Block) functionality.
+   ========================================================================== */
+
+.sansaree-cart-section {
+  padding-top: 48px;
+  padding-bottom: 80px;
+  font-family: "Albert Sans", sans-serif;
+  color: var(--main);
+}
+
+/* --------------------------------------------------------------------------
+   WooCommerce Notices
+   -------------------------------------------------------------------------- */
+.sansaree-cart-section .woocommerce-notices-wrapper {
+  margin-bottom: 24px;
+}
+
+.sansaree-cart-section .woocommerce-message,
+.sansaree-cart-section .woocommerce-info,
+.sansaree-cart-section .woocommerce-error,
+.sansaree-cart-section .wc-block-components-notice-banner {
+  background-color: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--main);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  color: var(--main);
+  font-size: 14px;
+  line-height: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sansaree-cart-section .woocommerce-message,
+.sansaree-cart-section .wc-block-components-notice-banner.is-success {
+  border-left-color: var(--success);
+}
+
+.sansaree-cart-section .woocommerce-error,
+.sansaree-cart-section .wc-block-components-notice-banner.is-error {
+  border-left-color: var(--red_1);
+  list-style: none;
+}
+
+.sansaree-cart-section .woocommerce-message::before,
+.sansaree-cart-section .woocommerce-info::before,
+.sansaree-cart-section .woocommerce-error::before {
+  display: none;
+}
+
+.sansaree-cart-section .woocommerce-message .button,
+.sansaree-cart-section .woocommerce-info .button {
+  background-color: var(--main);
+  color: var(--white);
+  border-radius: 3px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  order: 2;
+  transition: opacity 0.25s ease;
+}
+
+.sansaree-cart-section .woocommerce-message .button:hover,
+.sansaree-cart-section .woocommerce-info .button:hover {
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   Classic WooCommerce Cart Layout (Desktop 2-Column Grid)
+   -------------------------------------------------------------------------- */
+.sansaree-cart-section .woocommerce {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+  column-gap: 40px;
+  row-gap: 32px;
+  align-items: start;
+}
+
+.sansaree-cart-section .woocommerce > .woocommerce-notices-wrapper,
+.sansaree-cart-section .woocommerce > .cart-empty,
+.sansaree-cart-section .woocommerce > .return-to-shop {
+  grid-column: 1 / -1;
+}
+
+.sansaree-cart-section .woocommerce > .woocommerce-cart-form {
+  grid-column: 1 / 2;
+  min-width: 0;
+}
+
+.sansaree-cart-section .woocommerce > .cart-collaterals {
+  grid-column: 2 / 3;
+  width: 100%;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Cart Items Table
+   -------------------------------------------------------------------------- */
+.sansaree-cart-section .woocommerce-cart-form table.shop_table.cart {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  border: 0;
+  margin-bottom: 0;
+}
+
+.sansaree-cart-section .woocommerce-cart-form table.shop_table.cart thead th {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--main);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 10px;
+  text-align: center;
+  background: transparent;
+}
+
+.sansaree-cart-section .woocommerce-cart-form table.shop_table.cart thead th.product-name {
+  text-align: left;
+}
+
+.sansaree-cart-section .woocommerce-cart-form table.shop_table.cart thead th.product-subtotal {
+  text-align: right;
+  padding-right: 0;
+}
+
+.sansaree-cart-section .woocommerce-cart-form table.shop_table.cart tbody tr.cart_item {
+  border-bottom: 1px dashed var(--line);
+}
+
+.sansaree-cart-section .woocommerce-cart-form table.shop_table.cart tbody td {
+  padding: 20px 10px;
+  vertical-align: middle;
+  border: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Remove button */
+.sansaree-cart-section .woocommerce-cart-form td.product-remove {
+  width: 34px;
+  padding-left: 0;
+  text-align: left;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.product-remove a.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--text-2) !important;
+  background: var(--white);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.product-remove a.remove:hover {
+  background-color: var(--red_1);
+  border-color: var(--red_1);
+  color: var(--white) !important;
+}
+
+/* Thumbnail */
+.sansaree-cart-section .woocommerce-cart-form td.product-thumbnail {
+  width: 96px;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.product-thumbnail a {
+  display: block;
+  width: 80px;
+  border-radius: 3px;
+  overflow: hidden;
+  background-color: var(--bg-2);
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.product-thumbnail img {
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Product Name & Variations */
+.sansaree-cart-section .woocommerce-cart-form td.product-name a {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--main);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.product-name a:hover {
+  color: var(--red_1);
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.product-name dl.variation {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.product-name dl.variation dt {
+  font-weight: 600;
+  margin: 0;
+  float: none;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.product-name dl.variation dd {
+  margin: 0;
+  float: none;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.product-name dl.variation dd p {
+  margin: 0;
+}
+
+.sansaree-cart-section .woocommerce-cart-form .backorder_notification {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--red_1);
+}
+
+/* Price & Subtotal */
+.sansaree-cart-section .woocommerce-cart-form td.product-price,
+.sansaree-cart-section .woocommerce-cart-form td.product-subtotal {
+  text-align: center;
+  white-space: nowrap;
+  color: var(--main);
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.product-subtotal {
+  text-align: right;
+  padding-right: 0;
+  font-weight: 600;
+}
+
+/* Quantity Stepper */
+.sansaree-cart-section .woocommerce-cart-form td.product-quantity {
+  text-align: center;
+}
+
+.sansaree-cart-section .woocommerce-cart-form .quantity {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-11);
+  border-radius: 3px;
+  height: 36px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.sansaree-cart-section .woocommerce-cart-form .quantity .sansaree-qty-btn {
+  width: 28px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--main);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.sansaree-cart-section .woocommerce-cart-form .quantity .sansaree-qty-btn:hover {
+  color: var(--red_1);
+}
+
+.sansaree-cart-section .woocommerce-cart-form .quantity input.qty {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--main);
+  padding: 0;
+  -moz-appearance: textfield;
+}
+
+.sansaree-cart-section .woocommerce-cart-form .quantity input.qty::-webkit-outer-spin-button,
+.sansaree-cart-section .woocommerce-cart-form .quantity input.qty::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Coupon & Update Cart Actions Row
+   -------------------------------------------------------------------------- */
+.sansaree-cart-section .woocommerce-cart-form table.shop_table.cart td.actions {
+  padding: 24px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.actions .coupon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  float: none;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.actions .coupon #coupon_code {
+  height: 46px;
+  min-width: 210px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background-color: var(--white);
+  color: var(--main);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.actions .coupon #coupon_code:focus {
+  border-color: var(--main);
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.actions .button {
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  float: none;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.actions .coupon .button {
+  background-color: var(--main);
+  color: var(--white);
+  border: 1px solid var(--main);
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.actions .coupon .button:hover {
+  opacity: 0.88;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.actions button[name="update_cart"] {
+  background-color: var(--white);
+  color: var(--main);
+  border: 1px solid var(--main);
+  margin-left: auto;
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.actions button[name="update_cart"]:hover:not(:disabled) {
+  background-color: var(--main);
+  color: var(--white);
+}
+
+.sansaree-cart-section .woocommerce-cart-form td.actions button[name="update_cart"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-color: var(--line);
+  color: var(--text-2);
+}
+
+/* --------------------------------------------------------------------------
+   Cart Totals Summary Card (.cart-collaterals / .cart_totals)
+   -------------------------------------------------------------------------- */
+.sansaree-cart-section .cart-collaterals .cart_totals {
+  width: 100%;
+  float: none;
+  background-color: var(--bg-11);
+  border-radius: 4px;
+  padding: 28px;
+}
+
+.sansaree-cart-section .cart_totals > h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  color: var(--main);
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sansaree-cart-section .cart_totals table.shop_table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0;
+  margin-bottom: 20px;
+}
+
+.sansaree-cart-section .cart_totals table.shop_table tr th,
+.sansaree-cart-section .cart_totals table.shop_table tr td {
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 22px;
+  vertical-align: top;
+  background: transparent;
+}
+
+.sansaree-cart-section .cart_totals table.shop_table tr th {
+  font-weight: 600;
+  color: var(--main);
+  text-align: left;
+  width: 42%;
+}
+
+.sansaree-cart-section .cart_totals table.shop_table tr td {
+  text-align: right;
+  color: var(--main);
+}
+
+.sansaree-cart-section .cart_totals table.shop_table tr.order-total th,
+.sansaree-cart-section .cart_totals table.shop_table tr.order-total td {
+  border-bottom: 0;
+  padding-top: 18px;
+  padding-bottom: 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sansaree-cart-section .cart_totals .woocommerce-remove-coupon {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--red_1);
+  text-decoration: underline;
+}
+
+/* Shipping Methods & Calculator */
+.sansaree-cart-section .cart_totals ul#shipping_method {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  text-align: left;
+}
+
+.sansaree-cart-section .cart_totals ul#shipping_method li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.sansaree-cart-section .cart_totals ul#shipping_method li input[type="radio"] {
+  accent-color: var(--main);
+  cursor: pointer;
+}
+
+.sansaree-cart-section .cart_totals .woocommerce-shipping-destination {
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.sansaree-cart-section .cart_totals .shipping-calculator-button {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--main);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sansaree-cart-section .cart_totals .shipping-calculator-form {
+  margin-top: 14px;
+  text-align: left;
+}
+
+.sansaree-cart-section .cart_totals .shipping-calculator-form .form-row {
+  margin-bottom: 10px;
+}
+
+.sansaree-cart-section .cart_totals .shipping-calculator-form input.input-text,
+.sansaree-cart-section .cart_totals .shipping-calculator-form select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background-color: var(--white);
+  color: var(--main);
+  font-size: 13px;
+}
+
+.sansaree-cart-section .cart_totals .shipping-calculator-form .button {
+  width: 100%;
+  height: 42px;
+  background-color: var(--white);
+  color: var(--main);
+  border: 1px solid var(--main);
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sansaree-cart-section .cart_totals .shipping-calculator-form .button:hover {
+  background-color: var(--main);
+  color: var(--white);
+}
+
+/* Proceed to Checkout CTA */
+.sansaree-cart-section .wc-proceed-to-checkout {
+  padding: 0;
+  margin-top: 8px;
+}
+
+.sansaree-cart-section .wc-proceed-to-checkout .checkout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  padding: 0 24px;
+  background-color: var(--main) !important;
+  color: var(--white) !important;
+  border: 1px solid var(--main);
+  border-radius: 3px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  transition: opacity 0.25s ease;
+  margin-bottom: 0;
+}
+
+.sansaree-cart-section .wc-proceed-to-checkout .checkout-button:hover {
+  opacity: 0.88;
+}
+
+/* --------------------------------------------------------------------------
+   Cross-Sells Section (if enabled)
+   -------------------------------------------------------------------------- */
+.sansaree-cart-section .cart-collaterals .cross-sells {
+  width: 100%;
+  float: none;
+  margin-top: 32px;
+}
+
+.sansaree-cart-section .cross-sells > h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--main);
+}
+
+/* --------------------------------------------------------------------------
+   Empty Cart State
+   -------------------------------------------------------------------------- */
+.sansaree-cart-section .cart-empty.woocommerce-info {
+  justify-content: center;
+  text-align: center;
+  border-left: 1px solid var(--line);
+  padding: 36px 24px;
+  font-size: 16px;
+}
+
+.sansaree-cart-section .return-to-shop {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.sansaree-cart-section .return-to-shop .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 28px;
+  background-color: var(--main);
+  color: var(--white);
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.25s ease;
+}
+
+.sansaree-cart-section .return-to-shop .button:hover {
+  opacity: 0.88;
+}
+
+/* --------------------------------------------------------------------------
+   WooCommerce Cart Block Support (if Cart page uses Gutenberg Cart Block)
+   -------------------------------------------------------------------------- */
+.sansaree-cart-section .wp-block-woocommerce-cart {
+  font-family: "Albert Sans", sans-serif;
+  color: var(--main);
+}
+
+.sansaree-cart-section .wc-block-cart__sidebar {
+  background-color: var(--bg-11);
+  border-radius: 4px;
+  padding: 24px;
+}
+
+.sansaree-cart-section .wc-block-cart__totals-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--main);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sansaree-cart-section .wc-block-cart-items th {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main);
+  border-bottom: 1px solid var(--line);
+}
+
+.sansaree-cart-section .wc-block-cart-items .wc-block-cart-items__row {
+  border-bottom: 1px dashed var(--line);
+}
+
+.sansaree-cart-section .wc-block-components-product-name {
+  color: var(--main);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sansaree-cart-section .wc-block-components-product-name:hover {
+  color: var(--red_1);
+}
+
+.sansaree-cart-section .wc-block-components-quantity-selector {
+  background-color: var(--bg-11);
+  border: 0;
+  border-radius: 3px;
+}
+
+.sansaree-cart-section .wc-block-cart__submit-button,
+.sansaree-cart-section .wc-block-components-totals-coupon__button {
+  background-color: var(--main);
+  color: var(--white);
+  border-radius: 3px;
+  font-weight: 600;
+  border: 1px solid var(--main);
+  transition: opacity 0.25s ease;
+}
+
+.sansaree-cart-section .wc-block-cart__submit-button:hover,
+.sansaree-cart-section .wc-block-components-totals-coupon__button:hover {
+  opacity: 0.88;
+}
+
+.sansaree-cart-section .wc-block-cart-item__remove-link {
+  color: var(--text-2);
+  text-decoration: underline;
+}
+
+.sansaree-cart-section .wc-block-cart-item__remove-link:hover {
+  color: var(--red_1);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 991px) {
+  .sansaree-cart-section {
+    padding-top: 32px;
+    padding-bottom: 60px;
+  }
+
+  .sansaree-cart-section .woocommerce {
+    grid-template-columns: 1fr;
+  }
+
+  .sansaree-cart-section .woocommerce > .woocommerce-cart-form,
+  .sansaree-cart-section .woocommerce > .cart-collaterals {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .sansaree-cart-section .woocommerce-cart-form table.shop_table.cart thead {
+    display: none;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form table.shop_table.cart tbody tr.cart_item {
+    display: block;
+    position: relative;
+    padding: 16px 0;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form table.shop_table.cart tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    text-align: right;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form table.shop_table.cart tbody td::before {
+    content: attr(data-title);
+    font-weight: 600;
+    color: var(--main);
+    text-align: left;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form td.product-remove {
+    position: absolute;
+    top: 14px;
+    right: 0;
+    width: auto;
+    padding: 0;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form td.product-remove::before,
+  .sansaree-cart-section .woocommerce-cart-form td.product-thumbnail::before {
+    display: none;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form td.product-thumbnail {
+    justify-content: flex-start;
+    width: auto;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form td.product-name {
+    display: block;
+    text-align: left;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form td.product-name::before {
+    display: none;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form .quantity {
+    margin: 0;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form td.actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form td.actions .coupon {
+    width: 100%;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form td.actions .coupon #coupon_code {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .sansaree-cart-section .woocommerce-cart-form td.actions button[name="update_cart"] {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .sansaree-cart-section .cart-collaterals .cart_totals {
+    padding: 20px;
+  }
+}
