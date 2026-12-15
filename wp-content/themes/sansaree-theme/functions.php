@@ -180,6 +180,7 @@ function sansaree_theme_scripts()
 		'ajax_url'          => admin_url('admin-ajax.php'),
 		'quick_add_nonce'   => wp_create_nonce('sansaree_quick_add_nonce'),
 		'quick_view_nonce'  => wp_create_nonce('sansaree_quick_view_nonce'),
+		'cart_drawer_nonce' => wp_create_nonce('sansaree_cart_drawer_nonce'),
 		'currency_symbol'   => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
 	));
 
@@ -212,9 +213,16 @@ function sansaree_theme_scripts()
 		wp_enqueue_script('comment-reply');
 	}
 
-	// Ensure WooCommerce cart fragments script is loaded site-wide for live AJAX cart updates
+	// Ensure WooCommerce cart fragments and cart drawer scripts are loaded site-wide
 	if (class_exists('WooCommerce')) {
 		wp_enqueue_script('wc-cart-fragments');
+		wp_enqueue_script(
+			'sansaree-cart-drawer',
+			get_stylesheet_directory_uri() . '/js/cart-drawer.js',
+			array('jquery', 'sansaree-main'),
+			_S_VERSION,
+			true
+		);
 	}
 }
 add_action('wp_enqueue_scripts', 'sansaree_theme_scripts');
@@ -238,6 +246,11 @@ require get_template_directory() . '/inc/template-functions.php';
  * Customizer additions.
  */
 require get_template_directory() . '/inc/customizer.php';
+
+/**
+ * Dynamic WooCommerce shopping cart drawer helpers & AJAX handlers.
+ */
+require get_template_directory() . '/inc/cart-drawer.php';
 
 /**
  * Load Jetpack compatibility file.
@@ -718,11 +731,14 @@ function sansaree_quick_add_to_cart() {
 	$fragments = array(
 		'.widget_shopping_cart_content' =>
 			'<div class="widget_shopping_cart_content">' . $mini_cart_html . '</div>',
-		'span.header-cart-count' =>
-			'<span class="count-box header-cart-count">' . esc_html( $cart_count ) . '</span>',
-		'.toolbar-cart-count' =>
-			'<div class="toolbar-count toolbar-cart-count">' . esc_html( $cart_count ) . '</div>',
 	);
+
+	if ( function_exists( 'sansaree_get_cart_drawer_fragments' ) ) {
+		$fragments = array_merge( $fragments, sansaree_get_cart_drawer_fragments() );
+	} else {
+		$fragments['span.header-cart-count'] = '<span class="count-box header-cart-count">' . esc_html( $cart_count ) . '</span>';
+		$fragments['.toolbar-cart-count']    = '<div class="toolbar-count toolbar-cart-count">' . esc_html( $cart_count ) . '</div>';
+	}
 
 	wp_send_json_success( array(
 		'fragments'  => $fragments,
@@ -944,6 +960,10 @@ add_action( 'wp_ajax_nopriv_sansaree_get_quick_view_product', 'sansaree_get_quic
  * @return array Modified fragments.
  */
 function sansaree_cart_count_fragments( $fragments ) {
+	if ( function_exists( 'sansaree_get_cart_drawer_fragments' ) ) {
+		return array_merge( $fragments, sansaree_get_cart_drawer_fragments() );
+	}
+
 	$count = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
 
 	// Desktop header cart count
