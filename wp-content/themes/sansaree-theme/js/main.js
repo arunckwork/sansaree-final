@@ -266,8 +266,8 @@
     $(".btn-show-quickview").click(function () {
       $("#quick_view").modal("show");
     });
-    // Exclude #quick-add-btn — it handles the cart modal itself after AJAX success.
-    $(".btn-add-to-cart:not(#quick-add-btn)").click(function () {
+    // Exclude #quick-add-btn and #quick-view-add-btn — they handle the cart modal after AJAX success.
+    $(".btn-add-to-cart:not(#quick-add-btn):not(#quick-view-add-btn)").click(function () {
       $("#shoppingCart").modal("show");
     });
 

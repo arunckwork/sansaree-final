@@ -690,42 +690,20 @@
 <!-- modal quick_view -->
 <div class="modal fade modalDemo popup-quickview" id="quick_view">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+        <div class="modal-content position-relative">
             <div class="header">
                 <span class="icon-close icon-close-popup" data-bs-dismiss="modal"></span>
             </div>
-            <div class="wrap">
+            <div id="quick-view-loader" class="quick-view-loader" aria-hidden="true">
+                <span class="quick-view-spinner"></span>
+            </div>
+            <div class="wrap" id="quick-view-wrap">
                 <div class="tf-product-media-wrap">
-                    <div dir="ltr" class="swiper tf-single-slide">
-                        <div class="swiper-wrapper">
+                    <div dir="ltr" class="swiper tf-single-slide" id="quick-view-swiper">
+                        <div class="swiper-wrapper" id="quick-view-slides">
                             <div class="swiper-slide">
                                 <div class="item">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/images/sree-img/img/saree-pr/1/saree-v1.jpg"
-                                        alt="">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="item">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/images/sree-img/img/saree-pr/1/saree-v2.jpg"
-                                        alt="">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="item">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/images/sree-img/img/saree-pr/1/saree-v3.jpg"
-                                        alt="">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="item">
-                                    <img src="<?php echo get_template_directory_uri(); ?>/images/sree-img/img/saree-pr/1/saree-v4.jpg"
-                                        alt="">
-                                </div>
-                            </div>
-                            <div class="swiper-slide">
-                                <div class="item">
-                                    <img src="<?php echo get_stylesheet_directory_uri(); ?>/images/sree-img/img/saree-pr/1/saree-v7.jpg"
-                                        alt="">
+                                    <img src="" alt="">
                                 </div>
                             </div>
                         </div>
@@ -736,58 +714,48 @@
                 <div class="tf-product-info-wrap position-relative">
                     <div class="tf-product-info-list">
                         <div class="tf-product-info-title">
-                            <h5><a class="link" href="product-detail.html">Ribbed Tank Top</a></h5>
+                            <h5><a class="link" id="quick-view-title" href="#">&mdash;</a></h5>
                         </div>
-                        <div class="tf-product-info-badges">
-                            <div class="badges text-uppercase">Best seller</div>
-                            <div class="product-status-content">
+                        <div class="tf-product-info-badges" id="quick-view-badges" style="display: none;">
+                            <div class="badges text-uppercase" id="quick-view-badge"></div>
+                            <div class="product-status-content" id="quick-view-status" style="display: none;">
                                 <i class="icon-lightning"></i>
-                                <p class="fw-6">Selling fast! 48 people have this in their carts.</p>
+                                <p class="fw-6" id="quick-view-status-text"></p>
                             </div>
                         </div>
                         <div class="tf-product-info-price">
-                            <div class="price">₹ 18.00</div>
+                            <div class="price" id="quick-view-price">&mdash;</div>
                         </div>
-                        <div class="tf-product-description">
-                            <p>Nunc arcu faucibus a et lorem eu a mauris adipiscing conubia ac aptent ligula
-                                facilisis a auctor habitant parturient a a.Interdum fermentum.</p>
-                        </div>
+                        <div class="tf-product-description" id="quick-view-description" style="display: none;"></div>
 
-                        <div class="tf-product-info-quantity">
+                        <div class="tf-product-info-quantity" id="quick-view-qty-wrap">
                             <div class="quantity-title fw-6">Quantity</div>
                             <div class="wg-quantity">
                                 <span class="btn-quantity minus-btn">-</span>
-                                <input type="text" name="number" value="1">
+                                <input type="text" id="quick-view-qty" name="number" value="1" min="1">
                                 <span class="btn-quantity plus-btn">+</span>
                             </div>
+                            <div id="quick-view-stock-msg" class="quick-add-stock-msg" aria-live="polite"></div>
                         </div>
                         <div class="tf-product-info-buy-button">
-                            <form class="">
-                                <a href="#"
-                                    class="tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn btn-add-to-cart"><span>Add
-                                        to cart -&nbsp;</span><span class="tf-qty-price">₹ 8.00</span></a>
+                            <form id="quick-view-form" data-product-id="" data-product-price="">
+                                <a href="#" id="quick-view-add-btn"
+                                    class="tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn btn-add-to-cart tf-btn-loading"
+                                    role="button"><span class="text">Add to cart -&nbsp;<span class="tf-qty-price" id="quick-view-total-price">&mdash;</span></span></a>
                                 <a href="#"
                                     class="tf-product-btn-wishlist hover-tooltip box-icon bg_white wishlist btn-icon-action">
                                     <span class="icon icon-heart"></span>
                                     <span class="tooltip">Add to Wishlist</span>
                                     <span class="icon icon-delete"></span>
                                 </a>
-                                <!-- <a href="#compare" data-bs-toggle="offcanvas" aria-controls="offcanvasLeft"
-                                        class="tf-product-btn-wishlist hover-tooltip box-icon bg_white compare btn-icon-action">
-                                        <span class="icon icon-compare"></span>
-                                        <span class="tooltip">Add to Compare</span>
-                                        <span class="icon icon-check"></span>
-                                    </a> -->
                                 <div class="w-100">
-                                    <a href="#" class="btns-full">Buy with <img
-                                            src="<?php echo get_stylesheet_directory_uri(); ?>/images/payments/paypal.png"
-                                            alt=""></a>
-                                    <a href="#" class="payment-more-option">More payment options</a>
+                                    <a href="#" id="quick-view-buy-now-btn" class="btns-full tf-btn-loading" role="button"><span class="text">Buy Now</span></a>
+                                    <div id="quick-view-buy-now-msg" class="quick-buy-now-msg" aria-live="polite"></div>
                                 </div>
                             </form>
                         </div>
                         <div>
-                            <a href="product-detail.html" class="tf-btn fw-6 btn-line">View full details<i
+                            <a href="#" id="quick-view-details-link" class="tf-btn fw-6 btn-line">View full details<i
                                     class="icon icon-arrow1-top-left"></i></a>
                         </div>
                     </div>

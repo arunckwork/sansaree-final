@@ -216,7 +216,10 @@ if ($slider_query->have_posts()): ?>
                                     <span class="icon icon-delete"></span>
                                 </a>
 
-                                <a href="#quick_view" data-bs-toggle="modal" class="box-icon bg_white quickview tf-btn-loading">
+                                <a href="#quick_view"
+                                    data-bs-toggle="modal"
+                                    class="box-icon bg_white quickview tf-btn-loading"
+                                    data-product-id="<?php echo esc_attr( $product->get_id() ); ?>">
                                     <span class="icon icon-view"></span>
                                     <span class="tooltip">Quick View</span>
                                 </a>

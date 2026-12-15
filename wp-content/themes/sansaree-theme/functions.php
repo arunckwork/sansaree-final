@@ -179,10 +179,11 @@ function sansaree_theme_scripts()
 	wp_localize_script('sansaree-main', 'sansaree_ajax', array(
 		'ajax_url'          => admin_url('admin-ajax.php'),
 		'quick_add_nonce'   => wp_create_nonce('sansaree_quick_add_nonce'),
+		'quick_view_nonce'  => wp_create_nonce('sansaree_quick_view_nonce'),
 		'currency_symbol'   => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
 	));
 
-	// Enqueue Load More and Quick Add handlers only on the Homepage custom template.
+	// Enqueue Load More, Quick Add, and Quick View handlers only on the Homepage custom template.
 	if (is_page_template('custom-template.php/homepage.php')) {
 		wp_enqueue_script(
 			'sansaree-homepage-loadmore',
@@ -195,6 +196,13 @@ function sansaree_theme_scripts()
 			'sansaree-quick-add',
 			get_stylesheet_directory_uri() . '/js/quick-add.js',
 			array('jquery', 'sansaree-main'),
+			_S_VERSION,
+			true
+		);
+		wp_enqueue_script(
+			'sansaree-quick-view',
+			get_stylesheet_directory_uri() . '/js/quick-view.js',
+			array('jquery', 'sansaree-main', 'sansaree-swiper-js'),
 			_S_VERSION,
 			true
 		);
@@ -609,7 +617,10 @@ function sansaree_load_more_products()
 							<span class="tooltip">Add to Wishlist</span>
 							<span class="icon icon-delete"></span>
 						</a>
-						<a href="#quick_view" data-bs-toggle="modal" class="box-icon bg_white quickview tf-btn-loading">
+						<a href="#quick_view"
+							data-bs-toggle="modal"
+							class="box-icon bg_white quickview tf-btn-loading"
+							data-product-id="<?php echo esc_attr( $product->get_id() ); ?>">
 							<span class="icon icon-view"></span>
 							<span class="tooltip">Quick View</span>
 						</a>
@@ -814,6 +825,122 @@ function sansaree_quick_buy_now() {
 }
 add_action( 'wp_ajax_sansaree_quick_buy_now',        'sansaree_quick_buy_now' );
 add_action( 'wp_ajax_nopriv_sansaree_quick_buy_now', 'sansaree_quick_buy_now' );
+
+/**
+ * AJAX handler — Quick View Product Data
+ *
+ * Fetches WooCommerce product details (title, prices, gallery images,
+ * short description, stock status) for the #quick_view modal.
+ *
+ * Hooked for both authenticated and guest (nopriv) requests.
+ */
+function sansaree_get_quick_view_product() {
+	check_ajax_referer( 'sansaree_quick_view_nonce', 'nonce' );
+
+	$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
+	if ( ! $product_id ) {
+		wp_send_json_error( array( 'message' => __( 'Invalid product.', 'sansaree-theme' ) ) );
+	}
+
+	$product = wc_get_product( $product_id );
+	if ( ! $product || 'publish' !== get_post_status( $product_id ) ) {
+		wp_send_json_error( array( 'message' => __( 'Product not found.', 'sansaree-theme' ) ) );
+	}
+
+	// Build gallery images list (main image first, then gallery images).
+	$images  = array();
+	$main_id = $product->get_image_id();
+	if ( $main_id ) {
+		$main_url = wp_get_attachment_image_url( $main_id, 'woocommerce_single' );
+		if ( $main_url ) {
+			$images[] = array(
+				'url' => $main_url,
+				'alt' => get_post_meta( $main_id, '_wp_attachment_image_alt', true ) ?: $product->get_name(),
+			);
+		}
+	}
+
+	$gallery_ids = $product->get_gallery_image_ids();
+	if ( ! empty( $gallery_ids ) ) {
+		foreach ( $gallery_ids as $gid ) {
+			$gurl = wp_get_attachment_image_url( $gid, 'woocommerce_single' );
+			if ( $gurl ) {
+				$images[] = array(
+					'url' => $gurl,
+					'alt' => get_post_meta( $gid, '_wp_attachment_image_alt', true ) ?: $product->get_name(),
+				);
+			}
+		}
+	}
+
+	if ( empty( $images ) ) {
+		$images[] = array(
+			'url' => wc_placeholder_img_src( 'woocommerce_single' ),
+			'alt' => $product->get_name(),
+		);
+	}
+
+	// Short description with fallback to trimmed full description.
+	$short_desc = $product->get_short_description();
+	if ( empty( trim( wp_strip_all_tags( $short_desc ) ) ) ) {
+		$full_desc = $product->get_description();
+		if ( ! empty( trim( wp_strip_all_tags( $full_desc ) ) ) ) {
+			$short_desc = wp_trim_words( wp_strip_all_tags( $full_desc ), 30, '...' );
+		}
+	}
+
+	$stock_quantity = ( $product->managing_stock() && ! $product->backorders_allowed() )
+		? $product->get_stock_quantity()
+		: null;
+
+	// Badge text: Sale, Out of Stock, or primary category.
+	$badge = '';
+	if ( ! $product->is_in_stock() ) {
+		$badge = __( 'Out of Stock', 'sansaree-theme' );
+	} elseif ( $product->is_on_sale() ) {
+		$badge = __( 'Sale', 'sansaree-theme' );
+	} else {
+		$terms = get_the_terms( $product_id, 'product_cat' );
+		if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
+			$badge = $terms[0]->name;
+		}
+	}
+
+	// Stock status note.
+	$stock_status_text = '';
+	if ( ! $product->is_in_stock() ) {
+		$stock_status_text = __( 'Currently out of stock.', 'sansaree-theme' );
+	} elseif ( null !== $stock_quantity && $stock_quantity > 0 && $stock_quantity <= 5 ) {
+		$stock_status_text = sprintf(
+			/* translators: %d: Available stock quantity */
+			_n( 'Hurry! Only %d item left in stock.', 'Hurry! Only %d items left in stock.', $stock_quantity, 'sansaree-theme' ),
+			$stock_quantity
+		);
+	}
+
+	$price         = (float) $product->get_price();
+	$regular_price = (float) $product->get_regular_price();
+
+	wp_send_json_success( array(
+		'id'                => $product_id,
+		'title'             => $product->get_name(),
+		'url'               => get_permalink( $product_id ),
+		'price'             => $price,
+		'regular_price'     => $regular_price,
+		'is_on_sale'        => $product->is_on_sale(),
+		'price_html'        => $product->get_price_html(),
+		'short_description' => $short_desc ? wp_kses_post( wpautop( $short_desc ) ) : '',
+		'images'            => $images,
+		'in_stock'          => $product->is_in_stock(),
+		'stock_quantity'    => $stock_quantity,
+		'is_purchasable'    => $product->is_purchasable(),
+		'is_variable'       => $product->is_type( 'variable' ),
+		'badge'             => $badge,
+		'stock_status_text' => $stock_status_text,
+	) );
+}
+add_action( 'wp_ajax_sansaree_get_quick_view_product',        'sansaree_get_quick_view_product' );
+add_action( 'wp_ajax_nopriv_sansaree_get_quick_view_product', 'sansaree_get_quick_view_product' );
 
 /**
  * Live update header and mobile cart counts via WooCommerce cart fragments.
