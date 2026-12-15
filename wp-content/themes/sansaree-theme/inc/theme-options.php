@@ -75,6 +75,9 @@ function sansaree_register_theme_settings()
 	// General Settings
 	register_setting('sansaree_general_group', 'sansaree_phone');
 	register_setting('sansaree_general_group', 'sansaree_email');
+	register_setting('sansaree_general_group', 'sansaree_contact_email', array(
+		'sanitize_callback' => 'sanitize_email',
+	));
 	register_setting('sansaree_general_group', 'sansaree_address');
 
 	// Header Settings - Announcements Repeater Array
@@ -113,6 +116,17 @@ function sansaree_render_general_options_page()
 					<th scope="row"><?php esc_html_e('Email Address', 'sansaree'); ?></th>
 					<td><input type="email" name="sansaree_email"
 							value="<?php echo esc_attr(get_option('sansaree_email')); ?>" class="regular-text" /></td>
+				</tr>
+				<tr valign="top">
+					<th scope="row"><?php esc_html_e('Contact Form Recipient Email', 'sansaree'); ?></th>
+					<td>
+						<input type="email" name="sansaree_contact_email"
+							value="<?php echo esc_attr(get_option('sansaree_contact_email')); ?>" class="regular-text"
+							placeholder="<?php echo esc_attr(get_option('admin_email')); ?>" />
+						<p class="description">
+							<?php esc_html_e('Messages from the Contact Us form will be sent here. Leave blank to use the General Email Address or WordPress Admin Email.', 'sansaree'); ?>
+						</p>
+					</td>
 				</tr>
 				<tr valign="top">
 					<th scope="row"><?php esc_html_e('Address', 'sansaree'); ?></th>
