@@ -612,11 +612,6 @@ function sansaree_load_more_products()
 							<span class="icon icon-bag"></span>
 							<span class="tooltip">Quick Add</span>
 						</a>
-						<a href="#" class="box-icon bg_white wishlist btn-icon-action">
-							<span class="icon icon-heart"></span>
-							<span class="tooltip">Add to Wishlist</span>
-							<span class="icon icon-delete"></span>
-						</a>
 						<a href="#quick_view"
 							data-bs-toggle="modal"
 							class="box-icon bg_white quickview tf-btn-loading"

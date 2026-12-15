@@ -178,15 +178,6 @@
         </a>
     </div>
     <div class="toolbar-item">
-        <a href="wishlist.html">
-            <div class="toolbar-icon">
-                <i class="icon-heart"></i>
-                <div class="toolbar-count">0</div>
-            </div>
-            <div class="toolbar-label">Wishlist</div>
-        </a>
-    </div>
-    <div class="toolbar-item">
         <a href="#shoppingCart" data-bs-toggle="modal">
             <div class="toolbar-icon">
                 <i class="icon-bag"></i>
@@ -283,7 +274,6 @@
             </ul>
             <div class="mb-other-content">
                 <div class="d-flex group-icon">
-                    <a href="wishlist.html" class="site-nav-icon"><i class="icon icon-heart"></i>Wishlist</a>
                     <a href="home-search.html" class="site-nav-icon"><i class="icon icon-search"></i>Search</a>
                 </div>
                 <div class="mb-notice">
@@ -671,10 +661,6 @@
                         <a id="quick-add-btn"
                             class="tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn btn-add-to-cart tf-btn-loading"
                             href="#" role="button"><span class="text">Add to cart -&nbsp;<span class="tf-qty-price" id="quick-add-total-price">&mdash;</span></span></a>
-                        <div class="tf-product-btn-wishlist btn-icon-action">
-                            <i class="icon-heart"></i>
-                            <i class="icon-delete"></i>
-                        </div>
                         <div class="w-100">
                             <a href="#" id="quick-buy-now-btn" class="btns-full tf-btn-loading" role="button"><span class="text">Buy Now</span></a>
                             <div id="quick-buy-now-msg" class="quick-buy-now-msg" aria-live="polite"></div>
@@ -742,12 +728,6 @@
                                 <a href="#" id="quick-view-add-btn"
                                     class="tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn btn-add-to-cart tf-btn-loading"
                                     role="button"><span class="text">Add to cart -&nbsp;<span class="tf-qty-price" id="quick-view-total-price">&mdash;</span></span></a>
-                                <a href="#"
-                                    class="tf-product-btn-wishlist hover-tooltip box-icon bg_white wishlist btn-icon-action">
-                                    <span class="icon icon-heart"></span>
-                                    <span class="tooltip">Add to Wishlist</span>
-                                    <span class="icon icon-delete"></span>
-                                </a>
                                 <div class="w-100">
                                     <a href="#" id="quick-view-buy-now-btn" class="btns-full tf-btn-loading" role="button"><span class="text">Buy Now</span></a>
                                     <div id="quick-view-buy-now-msg" class="quick-buy-now-msg" aria-live="polite"></div>

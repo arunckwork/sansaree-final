@@ -103,10 +103,6 @@
                     </div>
                     <div class="col-xl-3 col-md-4 col-3">
                         <ul class="nav-icon d-flex justify-content-end align-items-center gap-20">
-
-
-                            <li class="nav-wishlist"><a href="wishlist.html" class="nav-icon-item"><i
-                                        class="icon icon-heart"></i><span class="count-box">0</span></a></li>
                             <li class="nav-cart"><a href="#shoppingCart" data-bs-toggle="modal" class="nav-icon-item"><i
                                         class="icon icon-bag"></i><span
                                         class="count-box header-cart-count"><?php echo (function_exists('WC') && WC()->cart) ? esc_html(WC()->cart->get_cart_contents_count()) : 0; ?></span></a>
