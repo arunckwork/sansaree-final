@@ -298,6 +298,15 @@ function sansaree_theme_scripts()
 				true
 			);
 		}
+
+		if (function_exists('is_checkout') && is_checkout()) {
+			wp_enqueue_style(
+				'sansaree-checkout-css',
+				get_stylesheet_directory_uri() . '/css/checkout.css',
+				array('sansaree-styles'),
+				_S_VERSION
+			);
+		}
 	}
 }
 add_action('wp_enqueue_scripts', 'sansaree_theme_scripts');

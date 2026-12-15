@@ -14,7 +14,11 @@
 
 get_header();
 
-if ( function_exists( 'is_cart' ) && is_cart() ) :
+$sansaree_is_cart     = function_exists( 'is_cart' ) && is_cart();
+$sansaree_is_checkout = function_exists( 'is_checkout' ) && is_checkout();
+
+if ( $sansaree_is_cart || $sansaree_is_checkout ) :
+	$sansaree_section_class = $sansaree_is_checkout ? 'sansaree-checkout-section' : 'sansaree-cart-section';
 	?>
 	<!-- page-title -->
 	<div class="tf-page-title sansaree-shop-page-title">
@@ -38,7 +42,7 @@ if ( function_exists( 'is_cart' ) && is_cart() ) :
 	<!-- /page-title -->
 
 	<main id="primary" class="site-main">
-		<section class="flat-spacing-11 sansaree-cart-section">
+		<section class="flat-spacing-11 <?php echo esc_attr( $sansaree_section_class ); ?>">
 			<div class="container">
 				<?php
 				while ( have_posts() ) :

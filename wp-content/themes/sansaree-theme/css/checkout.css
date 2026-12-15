@@ -1,0 +1,848 @@
+/* ==========================================================================
+   Sansaree Theme — WooCommerce Checkout Page Styles
+   Uses theme design tokens from css/styles.css while preserving all
+   native WooCommerce Checkout (classic shortcode, Checkout Block & Order
+   Received) functionality.
+   ========================================================================== */
+
+/* Page Title Banner (matches shop & cart banner styling) */
+.tf-page-title.sansaree-shop-page-title {
+  background-image: none;
+  background-color: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.sansaree-checkout-section {
+  padding-top: 48px;
+  padding-bottom: 80px;
+  font-family: "Albert Sans", sans-serif;
+  color: var(--main);
+}
+
+/* --------------------------------------------------------------------------
+   WooCommerce Notices & Info Banners
+   -------------------------------------------------------------------------- */
+.sansaree-checkout-section .woocommerce-notices-wrapper,
+.sansaree-checkout-section .woocommerce-NoticeGroup-checkout {
+  margin-bottom: 24px;
+}
+
+.sansaree-checkout-section .woocommerce-message,
+.sansaree-checkout-section .woocommerce-info,
+.sansaree-checkout-section .woocommerce-error,
+.sansaree-checkout-section .wc-block-components-notice-banner {
+  background-color: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--main);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  color: var(--main);
+  font-size: 14px;
+  line-height: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sansaree-checkout-section .woocommerce-message,
+.sansaree-checkout-section .wc-block-components-notice-banner.is-success {
+  border-left-color: var(--success);
+}
+
+.sansaree-checkout-section .woocommerce-error,
+.sansaree-checkout-section .wc-block-components-notice-banner.is-error {
+  border-left-color: var(--red_1);
+  display: block;
+  list-style: none;
+}
+
+.sansaree-checkout-section .woocommerce-error li {
+  margin-bottom: 4px;
+}
+
+.sansaree-checkout-section .woocommerce-error li:last-child {
+  margin-bottom: 0;
+}
+
+.sansaree-checkout-section .woocommerce-message::before,
+.sansaree-checkout-section .woocommerce-info::before,
+.sansaree-checkout-section .woocommerce-error::before {
+  display: none;
+}
+
+.sansaree-checkout-section .woocommerce-info a {
+  color: var(--main);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sansaree-checkout-section .woocommerce-info a:hover {
+  color: var(--red_1);
+}
+
+/* --------------------------------------------------------------------------
+   Returning Customer Login & Coupon Toggle Forms
+   -------------------------------------------------------------------------- */
+.sansaree-checkout-section .woocommerce-form-login-toggle,
+.sansaree-checkout-section .woocommerce-form-coupon-toggle {
+  margin-bottom: 16px;
+}
+
+.sansaree-checkout-section form.woocommerce-form-login,
+.sansaree-checkout-section form.woocommerce-form-coupon {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 24px;
+  margin: 0 0 28px;
+}
+
+.sansaree-checkout-section form.woocommerce-form-login p,
+.sansaree-checkout-section form.woocommerce-form-coupon p {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.sansaree-checkout-section form.woocommerce-form-coupon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.sansaree-checkout-section form.woocommerce-form-coupon > p:first-child {
+  flex: 1 0 100%;
+  margin-bottom: 4px;
+}
+
+.sansaree-checkout-section form.woocommerce-form-coupon .form-row-first {
+  flex: 1 1 240px;
+  width: auto;
+  float: none;
+  margin-bottom: 0;
+}
+
+.sansaree-checkout-section form.woocommerce-form-coupon .form-row-last {
+  flex: 0 0 auto;
+  width: auto;
+  float: none;
+  margin-bottom: 0;
+}
+
+.sansaree-checkout-section form.woocommerce-form-login .button,
+.sansaree-checkout-section form.woocommerce-form-coupon .button {
+  height: 48px;
+  padding: 0 24px;
+  background-color: var(--main);
+  color: var(--white);
+  border: 1px solid var(--main);
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.sansaree-checkout-section form.woocommerce-form-login .button:hover,
+.sansaree-checkout-section form.woocommerce-form-coupon .button:hover {
+  opacity: 0.88;
+}
+
+/* --------------------------------------------------------------------------
+   Classic WooCommerce Checkout Layout (Desktop 2-Column Grid)
+   -------------------------------------------------------------------------- */
+.sansaree-checkout-section form.woocommerce-checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+  column-gap: 40px;
+  row-gap: 0;
+  align-items: start;
+}
+
+.sansaree-checkout-section form.woocommerce-checkout > .woocommerce-NoticeGroup-checkout {
+  grid-column: 1 / -1;
+}
+
+.sansaree-checkout-section form.woocommerce-checkout > #customer_details {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  width: 100%;
+  min-width: 0;
+}
+
+.sansaree-checkout-section form.woocommerce-checkout > #order_review_heading {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 30px;
+  color: var(--main);
+  margin: 0 0 18px;
+}
+
+.sansaree-checkout-section form.woocommerce-checkout > #order_review {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  width: 100%;
+  min-width: 0;
+  background-color: var(--bg-11);
+  border-radius: 4px;
+  padding: 28px;
+}
+
+/* Override WooCommerce col2-set floats so Billing & Shipping stack cleanly in Col 1 */
+.sansaree-checkout-section #customer_details.col2-set {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.sansaree-checkout-section #customer_details .col-1,
+.sansaree-checkout-section #customer_details .col-2 {
+  width: 100%;
+  float: none;
+  padding: 0;
+}
+
+/* Section Headings inside Customer Details */
+.sansaree-checkout-section #customer_details h3 {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 30px;
+  color: var(--main);
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sansaree-checkout-section #ship-to-different-address {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sansaree-checkout-section #ship-to-different-address label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--main);
+  cursor: pointer;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Form Fields, Labels, Inputs, Selects & Select2
+   -------------------------------------------------------------------------- */
+.sansaree-checkout-section .woocommerce-billing-fields__field-wrapper,
+.sansaree-checkout-section .woocommerce-shipping-fields__field-wrapper,
+.sansaree-checkout-section .woocommerce-additional-fields__field-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 16px;
+}
+
+.sansaree-checkout-section .form-row {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  float: none !important;
+}
+
+.sansaree-checkout-section .form-row-first,
+.sansaree-checkout-section .form-row-last {
+  width: calc(50% - 8px);
+}
+
+.sansaree-checkout-section .form-row-wide {
+  width: 100%;
+  clear: both;
+}
+
+.sansaree-checkout-section .form-row label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--main);
+  margin-bottom: 8px;
+}
+
+.sansaree-checkout-section .form-row label.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.sansaree-checkout-section .form-row .required {
+  color: var(--red_1);
+  text-decoration: none;
+  border: 0;
+  font-weight: 600;
+}
+
+.sansaree-checkout-section .form-row .optional {
+  color: var(--text-2);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.sansaree-checkout-section .form-row input.input-text,
+.sansaree-checkout-section .form-row input[type="text"],
+.sansaree-checkout-section .form-row input[type="email"],
+.sansaree-checkout-section .form-row input[type="tel"],
+.sansaree-checkout-section .form-row input[type="password"],
+.sansaree-checkout-section .form-row select {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background-color: var(--white);
+  color: var(--main);
+  font-family: "Albert Sans", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  outline: none;
+  transition: border-color 0.25s ease;
+  box-shadow: none;
+}
+
+.sansaree-checkout-section .form-row textarea.input-text,
+.sansaree-checkout-section .form-row textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background-color: var(--white);
+  color: var(--main);
+  font-family: "Albert Sans", sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.25s ease;
+}
+
+.sansaree-checkout-section .form-row input.input-text:focus,
+.sansaree-checkout-section .form-row select:focus,
+.sansaree-checkout-section .form-row textarea:focus {
+  border-color: var(--main);
+}
+
+.sansaree-checkout-section .form-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--main);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Validation states */
+.sansaree-checkout-section .form-row.woocommerce-invalid input.input-text,
+.sansaree-checkout-section .form-row.woocommerce-invalid select,
+.sansaree-checkout-section .form-row.woocommerce-invalid .select2-selection {
+  border-color: var(--red_1);
+}
+
+.sansaree-checkout-section .form-row.woocommerce-validated input.input-text {
+  border-color: var(--success);
+}
+
+/* Select2 / SelectWoo Dropdowns */
+.sansaree-checkout-section .select2-container {
+  width: 100% !important;
+}
+
+.sansaree-checkout-section .select2-container--default .select2-selection--single {
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  transition: border-color 0.25s ease;
+}
+
+.sansaree-checkout-section .select2-container--default.select2-container--open .select2-selection--single,
+.sansaree-checkout-section .select2-container--default.select2-container--focus .select2-selection--single {
+  border-color: var(--main);
+}
+
+.sansaree-checkout-section .select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: var(--main);
+  font-size: 14px;
+  line-height: 46px;
+  padding-left: 4px;
+  padding-right: 24px;
+}
+
+.sansaree-checkout-section .select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 46px;
+  right: 10px;
+}
+
+.sansaree-checkout-section .woocommerce-account-fields {
+  margin-top: 20px;
+}
+
+.sansaree-checkout-section .woocommerce-account-fields .create-account {
+  margin-top: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Order Review Summary Table (#order_review)
+   -------------------------------------------------------------------------- */
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0;
+  margin: 0 0 24px;
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table th,
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table td {
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--main);
+  vertical-align: top;
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table thead th {
+  font-size: 15px;
+  font-weight: 600;
+  padding-top: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table thead th.product-name,
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tbody td.product-name,
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tfoot th {
+  text-align: left;
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table thead th.product-total,
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tbody td.product-total,
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tfoot td {
+  text-align: right;
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tbody tr.cart_item {
+  border-bottom: 1px dashed var(--line);
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tbody td.product-name {
+  padding-right: 14px;
+  font-weight: 500;
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tbody td.product-name .product-quantity {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tbody td.product-name dl.variation {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tbody td.product-name dl.variation dt,
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tbody td.product-name dl.variation dd {
+  margin: 0;
+  display: inline;
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tbody td.product-name dl.variation dt {
+  font-weight: 600;
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tbody td.product-total {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tfoot tr th,
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tfoot tr td {
+  border-bottom: 1px solid var(--line);
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tfoot tr th {
+  font-weight: 600;
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tfoot tr.order-total th,
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table tfoot tr.order-total td {
+  border-bottom: 0;
+  padding-top: 16px;
+  padding-bottom: 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sansaree-checkout-section table.woocommerce-checkout-review-order-table .woocommerce-remove-coupon {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--red_1);
+  text-decoration: underline;
+}
+
+/* Shipping Methods inside Order Review */
+.sansaree-checkout-section #order_review ul#shipping_method {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sansaree-checkout-section #order_review ul#shipping_method li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.sansaree-checkout-section #order_review ul#shipping_method li:last-child {
+  margin-bottom: 0;
+}
+
+.sansaree-checkout-section #order_review ul#shipping_method li input[type="radio"] {
+  accent-color: var(--main);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Payment Methods & Place Order (#payment)
+   -------------------------------------------------------------------------- */
+.sansaree-checkout-section #payment.woocommerce-checkout-payment {
+  background: transparent;
+  border-radius: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.sansaree-checkout-section #payment ul.wc_payment_methods {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+.sansaree-checkout-section #payment ul.wc_payment_methods li.wc_payment_method {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.sansaree-checkout-section #payment ul.wc_payment_methods li.wc_payment_method:last-child {
+  margin-bottom: 0;
+}
+
+.sansaree-checkout-section #payment ul.wc_payment_methods li.wc_payment_method input.input-radio {
+  width: 16px;
+  height: 16px;
+  margin: 0 10px 0 0;
+  vertical-align: middle;
+  accent-color: var(--main);
+  cursor: pointer;
+}
+
+.sansaree-checkout-section #payment ul.wc_payment_methods li.wc_payment_method label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main);
+  cursor: pointer;
+  margin: 0;
+}
+
+.sansaree-checkout-section #payment ul.wc_payment_methods li.wc_payment_method label img {
+  max-height: 24px;
+  width: auto;
+}
+
+.sansaree-checkout-section #payment div.payment_box {
+  position: relative;
+  background-color: var(--bg-2);
+  color: var(--text);
+  border-radius: 3px;
+  padding: 12px 14px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.sansaree-checkout-section #payment div.payment_box::before {
+  display: none;
+}
+
+.sansaree-checkout-section #payment div.payment_box p:last-child {
+  margin-bottom: 0;
+}
+
+.sansaree-checkout-section #payment .woocommerce-privacy-policy-text {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.sansaree-checkout-section #payment .woocommerce-privacy-policy-text a,
+.sansaree-checkout-section #payment .woocommerce-terms-and-conditions-wrapper a {
+  color: var(--main);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sansaree-checkout-section #payment .woocommerce-terms-and-conditions-wrapper {
+  margin-bottom: 16px;
+}
+
+.sansaree-checkout-section #payment .woocommerce-terms-and-conditions-checkbox-text {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--main);
+}
+
+.sansaree-checkout-section #payment .place-order {
+  padding: 0;
+  margin: 0;
+}
+
+.sansaree-checkout-section #payment #place_order {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  padding: 0 24px;
+  background-color: var(--main);
+  color: var(--white);
+  border: 1px solid var(--main);
+  border-radius: 3px;
+  font-family: "Albert Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  float: none;
+  transition: opacity 0.25s ease;
+}
+
+.sansaree-checkout-section #payment #place_order:hover {
+  opacity: 0.88;
+}
+
+/* --------------------------------------------------------------------------
+   Order Received (Thank You) & Order Pay Pages
+   -------------------------------------------------------------------------- */
+.sansaree-checkout-section .woocommerce-order {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.sansaree-checkout-section .woocommerce-thankyou-order-received {
+  background-color: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--success);
+  border-radius: 4px;
+  padding: 18px 22px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--main);
+  margin-bottom: 28px;
+}
+
+.sansaree-checkout-section ul.woocommerce-thankyou-order-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  background-color: var(--bg-11);
+  border-radius: 4px;
+  padding: 20px 24px;
+  margin: 0 0 32px;
+  list-style: none;
+}
+
+.sansaree-checkout-section ul.woocommerce-thankyou-order-details li {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text);
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.sansaree-checkout-section ul.woocommerce-thankyou-order-details li strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--main);
+}
+
+.sansaree-checkout-section .woocommerce-order-details,
+.sansaree-checkout-section .woocommerce-customer-details {
+  margin-bottom: 32px;
+}
+
+.sansaree-checkout-section .woocommerce-order-details__title,
+.sansaree-checkout-section .woocommerce-customer-details h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--main);
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sansaree-checkout-section table.woocommerce-table--order-details {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0;
+}
+
+.sansaree-checkout-section table.woocommerce-table--order-details th,
+.sansaree-checkout-section table.woocommerce-table--order-details td {
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--main);
+}
+
+.sansaree-checkout-section table.woocommerce-table--order-details thead th:last-child,
+.sansaree-checkout-section table.woocommerce-table--order-details tbody td:last-child,
+.sansaree-checkout-section table.woocommerce-table--order-details tfoot td {
+  text-align: right;
+}
+
+.sansaree-checkout-section .woocommerce-customer-details address {
+  background-color: var(--bg-11);
+  border-radius: 4px;
+  padding: 20px 24px;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--main);
+}
+
+/* --------------------------------------------------------------------------
+   WooCommerce Checkout Block Support (if Checkout page uses Gutenberg Block)
+   -------------------------------------------------------------------------- */
+.sansaree-checkout-section .wp-block-woocommerce-checkout {
+  font-family: "Albert Sans", sans-serif;
+  color: var(--main);
+}
+
+.sansaree-checkout-section .wc-block-checkout__sidebar {
+  background-color: var(--bg-11);
+  border-radius: 4px;
+  padding: 24px;
+}
+
+.sansaree-checkout-section .wc-block-components-title,
+.sansaree-checkout-section .wc-block-components-checkout-step__title {
+  font-family: "Albert Sans", sans-serif;
+  color: var(--main);
+  font-weight: 500;
+}
+
+.sansaree-checkout-section .wc-block-components-text-input input,
+.sansaree-checkout-section .wc-block-components-select .wc-block-components-select__select {
+  border-color: var(--line);
+  border-radius: 3px;
+  font-family: "Albert Sans", sans-serif;
+  color: var(--main);
+}
+
+.sansaree-checkout-section .wc-block-components-text-input input:focus {
+  border-color: var(--main);
+  box-shadow: none;
+}
+
+.sansaree-checkout-section .wc-block-components-checkout-place-order-button,
+.sansaree-checkout-section .wc-block-components-totals-coupon__button {
+  background-color: var(--main);
+  color: var(--white);
+  border: 1px solid var(--main);
+  border-radius: 3px;
+  font-weight: 600;
+  transition: opacity 0.25s ease;
+}
+
+.sansaree-checkout-section .wc-block-components-checkout-place-order-button:hover,
+.sansaree-checkout-section .wc-block-components-totals-coupon__button:hover {
+  opacity: 0.88;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 991px) {
+  .sansaree-checkout-section {
+    padding-top: 32px;
+    padding-bottom: 60px;
+  }
+
+  .sansaree-checkout-section form.woocommerce-checkout {
+    grid-template-columns: 1fr;
+  }
+
+  .sansaree-checkout-section form.woocommerce-checkout > #customer_details {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-bottom: 32px;
+  }
+
+  .sansaree-checkout-section form.woocommerce-checkout > #order_review_heading {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .sansaree-checkout-section form.woocommerce-checkout > #order_review {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .sansaree-checkout-section .form-row-first,
+  .sansaree-checkout-section .form-row-last {
+    width: 100%;
+  }
+
+  .sansaree-checkout-section form.woocommerce-checkout > #order_review {
+    padding: 20px;
+  }
+
+  .sansaree-checkout-section form.woocommerce-form-login,
+  .sansaree-checkout-section form.woocommerce-form-coupon {
+    padding: 18px;
+  }
+}
