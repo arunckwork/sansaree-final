@@ -1,0 +1,719 @@
+/* ==========================================================================
+   Sansaree Theme — WooCommerce Single Product Styles
+   Uses theme design tokens from css/styles.css while preserving all
+   standard WooCommerce markup, hooks, and interactions.
+   ========================================================================== */
+
+.sansaree-single-product-section {
+  padding-top: 24px;
+  padding-bottom: 70px;
+}
+
+/* Breadcrumb */
+.sansaree-single-product-section .woocommerce-breadcrumb {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text-2);
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sansaree-single-product-section .woocommerce-breadcrumb a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.sansaree-single-product-section .woocommerce-breadcrumb a:hover {
+  color: var(--main);
+}
+
+/* WooCommerce Notices */
+.sansaree-single-product-section .woocommerce-notices-wrapper {
+  margin-bottom: 24px;
+}
+
+.sansaree-single-product-section .woocommerce-message,
+.sansaree-single-product-section .woocommerce-info,
+.sansaree-single-product-section .woocommerce-error {
+  background-color: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--main);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  color: var(--main);
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sansaree-single-product-section .woocommerce-message {
+  border-left-color: var(--success);
+}
+
+.sansaree-single-product-section .woocommerce-error {
+  border-left-color: var(--red_1);
+  list-style: none;
+}
+
+.sansaree-single-product-section .woocommerce-message::before,
+.sansaree-single-product-section .woocommerce-info::before,
+.sansaree-single-product-section .woocommerce-error::before {
+  display: none;
+}
+
+.sansaree-single-product-section .woocommerce-message .button,
+.sansaree-single-product-section .woocommerce-info .button {
+  background-color: var(--main);
+  color: var(--white);
+  border-radius: 3px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  order: 2;
+  transition: opacity 0.25s ease;
+}
+
+.sansaree-single-product-section .woocommerce-message .button:hover,
+.sansaree-single-product-section .woocommerce-info .button:hover {
+  opacity: 0.85;
+}
+
+/* Main Product Two-Column Grid */
+.sansaree-single-product-section div.product {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  column-gap: 48px;
+  row-gap: 48px;
+  align-items: start;
+}
+
+.sansaree-single-product-section div.product > .onsale {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  background-color: var(--red_1);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin: 0;
+  min-height: auto;
+  min-width: auto;
+}
+
+/* Product Gallery */
+.sansaree-single-product-section div.product .woocommerce-product-gallery {
+  width: 100% !important;
+  float: none !important;
+  margin: 0 !important;
+  position: relative;
+}
+
+.sansaree-single-product-section .woocommerce-product-gallery .flex-viewport,
+.sansaree-single-product-section .woocommerce-product-gallery__wrapper {
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--bg-2);
+}
+
+.sansaree-single-product-section .woocommerce-product-gallery__image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.sansaree-single-product-section .woocommerce-product-gallery__trigger {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sansaree-single-product-section .flex-control-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 0 0 !important;
+  padding: 0;
+  list-style: none;
+}
+
+.sansaree-single-product-section .flex-control-thumbs li {
+  width: calc(20% - 8px) !important;
+  float: none !important;
+  margin: 0 !important;
+  clear: none !important;
+}
+
+.sansaree-single-product-section .flex-control-thumbs li img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  opacity: 0.65;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.sansaree-single-product-section .flex-control-thumbs li img.flex-active,
+.sansaree-single-product-section .flex-control-thumbs li img:hover {
+  opacity: 1;
+  border-color: var(--main);
+}
+
+/* Product Summary (Right Column) */
+.sansaree-single-product-section div.product .summary.entry-summary {
+  width: 100% !important;
+  float: none !important;
+  margin: 0 !important;
+}
+
+.sansaree-single-product-section .summary h1.product_title {
+  font-size: 28px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--main);
+  margin: 0 0 12px 0;
+}
+
+.sansaree-single-product-section .summary .woocommerce-product-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.sansaree-single-product-section .summary .woocommerce-review-link {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.sansaree-single-product-section .summary .woocommerce-review-link:hover {
+  color: var(--main);
+  text-decoration: underline;
+}
+
+.sansaree-single-product-section .summary p.price,
+.sansaree-single-product-section .summary span.price {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--main);
+  margin: 0 0 18px 0;
+  display: block;
+}
+
+.sansaree-single-product-section .summary p.price del,
+.sansaree-single-product-section .summary span.price del {
+  color: var(--text-2);
+  font-weight: 400;
+  font-size: 18px;
+  margin-right: 8px;
+  opacity: 1;
+}
+
+.sansaree-single-product-section .summary p.price ins,
+.sansaree-single-product-section .summary span.price ins {
+  color: var(--red_1);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.sansaree-single-product-section .summary .woocommerce-product-details__short-description {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.sansaree-single-product-section .summary .woocommerce-product-details__short-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* Stock Status */
+.sansaree-single-product-section .summary .stock {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-bottom: 18px;
+}
+
+.sansaree-single-product-section .summary .stock.in-stock {
+  background-color: rgba(49, 165, 109, 0.12);
+  color: var(--success);
+}
+
+.sansaree-single-product-section .summary .stock.out-of-stock {
+  background-color: rgba(219, 18, 21, 0.1);
+  color: var(--red_1);
+}
+
+/* Variations */
+.sansaree-single-product-section .summary table.variations {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.sansaree-single-product-section .summary table.variations tr {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sansaree-single-product-section .summary table.variations th.label {
+  text-align: left;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main);
+}
+
+.sansaree-single-product-section .summary table.variations td.value {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sansaree-single-product-section .summary table.variations select {
+  width: 100%;
+  max-width: 340px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background-color: var(--white);
+  color: var(--main);
+  font-size: 14px;
+}
+
+.sansaree-single-product-section .summary .reset_variations {
+  font-size: 13px;
+  color: var(--text-2);
+  text-decoration: underline;
+}
+
+.sansaree-single-product-section .summary .woocommerce-variation-price {
+  margin-bottom: 16px;
+}
+
+/* Quantity + Add to Cart Row */
+.sansaree-single-product-section .summary form.cart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.sansaree-single-product-section .summary form.variations_form.cart {
+  display: block;
+}
+
+.sansaree-single-product-section .summary .woocommerce-variation-add-to-cart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.sansaree-single-product-section .summary .quantity {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--bg-11);
+  border-radius: 4px;
+  height: 48px;
+  overflow: hidden;
+  margin: 0 !important;
+}
+
+.sansaree-single-product-section .summary .quantity .sansaree-qty-btn {
+  width: 38px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--main);
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+  padding: 0;
+}
+
+.sansaree-single-product-section .summary .quantity .sansaree-qty-btn:hover {
+  color: var(--red_1);
+}
+
+.sansaree-single-product-section .summary .quantity input.qty {
+  width: 46px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--main);
+  padding: 0;
+  -moz-appearance: textfield;
+}
+
+.sansaree-single-product-section .summary .quantity input.qty::-webkit-outer-spin-button,
+.sansaree-single-product-section .summary .quantity input.qty::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.sansaree-single-product-section .summary .single_add_to_cart_button {
+  flex: 1 1 220px;
+  height: 48px;
+  padding: 0 28px;
+  background-color: var(--main) !important;
+  color: var(--white) !important;
+  border: 1px solid var(--main) !important;
+  border-radius: 4px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+.sansaree-single-product-section .summary .single_add_to_cart_button:hover {
+  opacity: 0.88;
+}
+
+.sansaree-single-product-section .summary .single_add_to_cart_button.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Product Meta */
+.sansaree-single-product-section .summary .product_meta {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.sansaree-single-product-section .summary .product_meta > span {
+  display: block;
+}
+
+.sansaree-single-product-section .summary .product_meta a {
+  color: var(--main);
+  text-decoration: none;
+}
+
+.sansaree-single-product-section .summary .product_meta a:hover {
+  text-decoration: underline;
+}
+
+/* Full-width Tabs, Upsells, Related */
+.sansaree-single-product-section div.product > .woocommerce-tabs,
+.sansaree-single-product-section div.product > .upsells.products,
+.sansaree-single-product-section div.product > .related.products {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+/* Product Tabs */
+.sansaree-single-product-section .woocommerce-tabs {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+
+.sansaree-single-product-section .woocommerce-tabs ul.tabs.wc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  list-style: none;
+  margin: 0 0 24px 0 !important;
+  padding: 0 !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.sansaree-single-product-section .woocommerce-tabs ul.tabs.wc-tabs::before {
+  display: none !important;
+}
+
+.sansaree-single-product-section .woocommerce-tabs ul.tabs.wc-tabs li {
+  background: transparent !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+.sansaree-single-product-section .woocommerce-tabs ul.tabs.wc-tabs li::before,
+.sansaree-single-product-section .woocommerce-tabs ul.tabs.wc-tabs li::after {
+  display: none !important;
+}
+
+.sansaree-single-product-section .woocommerce-tabs ul.tabs.wc-tabs li a {
+  display: inline-block;
+  padding: 0 0 14px 0 !important;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-2) !important;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.sansaree-single-product-section .woocommerce-tabs ul.tabs.wc-tabs li.active a,
+.sansaree-single-product-section .woocommerce-tabs ul.tabs.wc-tabs li a:hover {
+  color: var(--main) !important;
+}
+
+.sansaree-single-product-section .woocommerce-tabs ul.tabs.wc-tabs li.active a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--main);
+}
+
+.sansaree-single-product-section .woocommerce-Tabs-panel {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.sansaree-single-product-section .woocommerce-Tabs-panel h2 {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--main);
+  margin-bottom: 16px;
+}
+
+.sansaree-single-product-section table.shop_attributes {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+}
+
+.sansaree-single-product-section table.shop_attributes th,
+.sansaree-single-product-section table.shop_attributes td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 14px;
+}
+
+.sansaree-single-product-section table.shop_attributes th {
+  width: 220px;
+  background-color: var(--bg-2);
+  color: var(--main);
+  font-weight: 600;
+}
+
+/* Reviews Form */
+.sansaree-single-product-section #review_form .comment-form input[type="text"],
+.sansaree-single-product-section #review_form .comment-form input[type="email"],
+.sansaree-single-product-section #review_form .comment-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--main);
+}
+
+.sansaree-single-product-section #review_form .form-submit input#submit {
+  background-color: var(--main);
+  color: var(--white);
+  border: 0;
+  border-radius: 4px;
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.sansaree-single-product-section #review_form .form-submit input#submit:hover {
+  opacity: 0.88;
+}
+
+/* Related & Upsells Grid */
+.sansaree-single-product-section .related.products > h2,
+.sansaree-single-product-section .upsells.products > h2 {
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--main);
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.sansaree-single-product-section ul.products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.sansaree-single-product-section ul.products::before,
+.sansaree-single-product-section ul.products::after {
+  display: none !important;
+}
+
+.sansaree-single-product-section ul.products li.product {
+  width: 100% !important;
+  float: none !important;
+  margin: 0 !important;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.sansaree-single-product-section ul.products li.product a.woocommerce-LoopProduct-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.sansaree-single-product-section ul.products li.product img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.sansaree-single-product-section ul.products li.product:hover img {
+  transform: scale(1.02);
+}
+
+.sansaree-single-product-section ul.products li.product .woocommerce-loop-product__title {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--main);
+  margin: 0 0 6px 0;
+  padding: 0;
+}
+
+.sansaree-single-product-section ul.products li.product .price {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--main);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.sansaree-single-product-section ul.products li.product .price del {
+  color: var(--text-2);
+  font-weight: 400;
+  margin-right: 6px;
+}
+
+.sansaree-single-product-section ul.products li.product .price ins {
+  text-decoration: none;
+  color: var(--red_1);
+}
+
+.sansaree-single-product-section ul.products li.product .button {
+  margin-top: auto;
+  background-color: var(--white);
+  color: var(--main);
+  border: 1px solid var(--main);
+  border-radius: 4px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.sansaree-single-product-section ul.products li.product .button:hover {
+  background-color: var(--main);
+  color: var(--white);
+}
+
+.sansaree-single-product-section ul.products li.product .onsale {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: var(--red_1);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .sansaree-single-product-section div.product {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .sansaree-single-product-section ul.products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 575px) {
+  .sansaree-single-product-section .summary h1.product_title {
+    font-size: 22px;
+  }
+
+  .sansaree-single-product-section .summary p.price,
+  .sansaree-single-product-section .summary span.price {
+    font-size: 20px;
+  }
+
+  .sansaree-single-product-section .woocommerce-tabs ul.tabs.wc-tabs {
+    gap: 20px;
+  }
+
+  .sansaree-single-product-section .woocommerce-tabs ul.tabs.wc-tabs li a {
+    font-size: 15px;
+  }
+}

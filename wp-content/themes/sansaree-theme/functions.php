@@ -102,6 +102,12 @@ function sansaree_theme_setup()
 			'flex-height' => true,
 		)
 	);
+
+	// Declare WooCommerce support and product gallery features.
+	add_theme_support('woocommerce');
+	add_theme_support('wc-product-gallery-zoom');
+	add_theme_support('wc-product-gallery-lightbox');
+	add_theme_support('wc-product-gallery-slider');
 }
 add_action('after_setup_theme', 'sansaree_theme_setup');
 
@@ -223,9 +229,37 @@ function sansaree_theme_scripts()
 			_S_VERSION,
 			true
 		);
+
+		if (function_exists('is_product') && is_product()) {
+			wp_enqueue_style(
+				'sansaree-single-product',
+				get_stylesheet_directory_uri() . '/css/single-product.css',
+				array('sansaree-styles'),
+				_S_VERSION
+			);
+			wp_enqueue_script(
+				'sansaree-single-product',
+				get_stylesheet_directory_uri() . '/js/single-product.js',
+				array('jquery'),
+				_S_VERSION,
+				true
+			);
+		}
 	}
 }
 add_action('wp_enqueue_scripts', 'sansaree_theme_scripts');
+
+/**
+ * Remove the default WooCommerce sidebar (Search, Recent Posts, Comments, etc.)
+ * from single product pages.
+ */
+function sansaree_remove_single_product_sidebar()
+{
+	if (function_exists('is_product') && is_product()) {
+		remove_action('woocommerce_sidebar', 'woocommerce_get_sidebar', 10);
+	}
+}
+add_action('wp', 'sansaree_remove_single_product_sidebar');
 
 /**
  * Implement the Custom Header feature.
@@ -975,5 +1009,18 @@ function sansaree_cart_count_fragments( $fragments ) {
 	return $fragments;
 }
 add_filter( 'woocommerce_add_to_cart_fragments', 'sansaree_cart_count_fragments' );
+
+/**
+ * Remove the "Additional information" tab from the single product page.
+ *
+ * @param array $tabs Product tabs.
+ * @return array Modified product tabs.
+ */
+function sansaree_remove_product_tabs( $tabs ) {
+	unset( $tabs['additional_information'] );
+	return $tabs;
+}
+add_filter( 'woocommerce_product_tabs', 'sansaree_remove_product_tabs', 98 );
+
 
 
