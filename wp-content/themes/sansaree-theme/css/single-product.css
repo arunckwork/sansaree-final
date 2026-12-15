@@ -419,6 +419,51 @@
   cursor: not-allowed;
 }
 
+.sansaree-single-product-section .summary .sansaree-single-buy-now-wrap {
+  flex: 1 0 100%;
+  width: 100%;
+}
+
+.sansaree-single-product-section .summary .sansaree-single-buy-now-btn {
+  width: 100%;
+  margin-top: 10px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  background-color: #fc5732;
+  border: 0;
+  border-radius: 3px;
+  font-weight: 500;
+  font-size: 14px;
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sansaree-single-product-section .summary .sansaree-single-buy-now-btn:hover {
+  background-color: #f6b600;
+  color: rgb(255, 255, 255);
+}
+
+.sansaree-single-product-section .summary .sansaree-single-buy-now-btn.loading,
+.sansaree-single-product-section .summary .sansaree-single-buy-now-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sansaree-single-product-section .summary .sansaree-single-buy-now-msg {
+  display: none;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--red_1);
+}
+
+.sansaree-single-product-section .summary .sansaree-single-buy-now-msg.visible {
+  display: block;
+}
+
 /* Product Meta */
 .sansaree-single-product-section .summary .product_meta {
   border-top: 1px solid var(--line);
@@ -575,6 +620,12 @@
 }
 
 /* Related & Upsells Grid */
+.sansaree-single-product-section .related.products {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
 .sansaree-single-product-section .related.products > h2,
 .sansaree-single-product-section .upsells.products > h2 {
   font-size: 26px;
@@ -596,6 +647,64 @@
 .sansaree-single-product-section ul.products::before,
 .sansaree-single-product-section ul.products::after {
   display: none !important;
+}
+
+.sansaree-single-product-section .related.products .card-product.sansaree-related-card {
+  display: flex;
+  flex-direction: column;
+  grid-template-columns: none;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.sansaree-single-product-section .related.products .card-product.sansaree-related-card .card-product-wrapper {
+  width: 100%;
+}
+
+.sansaree-single-product-section .related.products .card-product.sansaree-related-card .on-sale-item.sold-out-badge {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+.sansaree-single-product-section .related.products .card-product.sansaree-related-card .card-product-info {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sansaree-single-product-section .related.products .card-product.sansaree-related-card .card-product-info .title {
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--main);
+  text-decoration: none;
+}
+
+.sansaree-single-product-section .related.products .card-product.sansaree-related-card .card-product-info .price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--main);
+  margin: 0;
+}
+
+.sansaree-single-product-section .related.products .card-product.sansaree-related-card .card-product-info .price .old-price,
+.sansaree-single-product-section .related.products .card-product.sansaree-related-card .card-product-info .price del {
+  color: var(--text-2);
+  font-weight: 400;
+  text-decoration: line-through;
+  margin-right: 0;
+}
+
+.sansaree-single-product-section .related.products .card-product.sansaree-related-card .card-product-info .price ins {
+  text-decoration: none;
+  color: var(--red_1);
 }
 
 .sansaree-single-product-section ul.products li.product {

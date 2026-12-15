@@ -61,4 +61,71 @@
 			enhanceQuantityInputs($(document));
 		});
 	});
+
+	$(document).on('click', '#sansaree-single-buy-now-btn', function (e) {
+		e.preventDefault();
+
+		var $btn = $(this);
+		if ($btn.hasClass('loading') || $btn.prop('disabled')) {
+			return;
+		}
+
+		var $form = $btn.closest('form.cart');
+		var $msg = $btn.closest('.sansaree-single-buy-now-wrap').find('.sansaree-single-buy-now-msg');
+		var productId = parseInt($btn.data('product-id'), 10) || parseInt($form.find('input[name="product_id"]').val(), 10) || parseInt($form.find('button[name="add-to-cart"]').val(), 10) || 0;
+		var quantity = parseInt($form.find('input.qty').val(), 10) || 1;
+		var variationId = 0;
+		var variation = {};
+
+		$msg.text('').removeClass('visible');
+
+		if ($form.hasClass('variations_form')) {
+			variationId = parseInt($form.find('input.variation_id').val(), 10) || 0;
+			if (!variationId || $form.find('.single_add_to_cart_button').hasClass('disabled')) {
+				$msg.text('Please select product options before buying.').addClass('visible');
+				return;
+			}
+
+			$form.find('select[name^="attribute_"]').each(function () {
+				var name = $(this).attr('name');
+				if (name) {
+					variation[name] = $(this).val();
+				}
+			});
+		}
+
+		if (!productId || typeof sansaree_ajax === 'undefined') {
+			return;
+		}
+
+		$btn.addClass('loading').prop('disabled', true);
+
+		$.ajax({
+			url: sansaree_ajax.ajax_url,
+			type: 'POST',
+			data: {
+				action: 'sansaree_quick_buy_now',
+				product_id: productId,
+				variation_id: variationId,
+				variation: variation,
+				quantity: quantity,
+				nonce: sansaree_ajax.quick_add_nonce
+			},
+			success: function (response) {
+				if (response.success && response.data && response.data.redirect_url) {
+					window.location.href = response.data.redirect_url;
+				} else {
+					var msg = (response.data && response.data.message)
+						? response.data.message
+						: 'Could not proceed to checkout. Please try again.';
+					$msg.text(msg).addClass('visible');
+					$btn.removeClass('loading').prop('disabled', false);
+				}
+			},
+			error: function () {
+				$msg.text('A network error occurred. Please try again.').addClass('visible');
+				$btn.removeClass('loading').prop('disabled', false);
+			}
+		});
+	});
 })(jQuery);

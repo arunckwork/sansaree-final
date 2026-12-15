@@ -750,8 +750,9 @@ function sansaree_quick_add_to_cart() {
 	check_ajax_referer( 'sansaree_quick_add_nonce', 'nonce' );
 
 	// 2. Sanitise inputs
-	$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
-	$quantity   = isset( $_POST['quantity'] )   ? absint( $_POST['quantity'] )   : 1;
+	$product_id   = isset( $_POST['product_id'] )   ? absint( $_POST['product_id'] )   : 0;
+	$variation_id = isset( $_POST['variation_id'] ) ? absint( $_POST['variation_id'] ) : 0;
+	$quantity     = isset( $_POST['quantity'] )     ? absint( $_POST['quantity'] )     : 1;
 
 	if ( ! $product_id ) {
 		wp_send_json_error( array( 'message' => __( 'Invalid product.', 'sansaree-theme' ) ) );
@@ -835,8 +836,9 @@ function sansaree_quick_buy_now() {
 	check_ajax_referer( 'sansaree_quick_add_nonce', 'nonce' );
 
 	// 2. Sanitise inputs
-	$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
-	$quantity   = isset( $_POST['quantity'] )   ? absint( $_POST['quantity'] )   : 1;
+	$product_id   = isset( $_POST['product_id'] )   ? absint( $_POST['product_id'] )   : 0;
+	$variation_id = isset( $_POST['variation_id'] ) ? absint( $_POST['variation_id'] ) : 0;
+	$quantity     = isset( $_POST['quantity'] )     ? absint( $_POST['quantity'] )     : 1;
 
 	if ( ! $product_id ) {
 		wp_send_json_error( array( 'message' => __( 'Invalid product.', 'sansaree-theme' ) ) );
@@ -853,23 +855,46 @@ function sansaree_quick_buy_now() {
 		wp_send_json_error( array( 'message' => __( 'Product not found.', 'sansaree-theme' ) ) );
 	}
 
+	$variation_data = array();
+	$stock_target   = $product;
+
 	if ( $product->is_type( 'variable' ) ) {
-		wp_send_json_error( array(
-			'message' => __( 'Please select product options from the product page.', 'sansaree-theme' ),
-		) );
+		if ( ! $variation_id ) {
+			wp_send_json_error( array(
+				'message' => __( 'Please select product options before buying.', 'sansaree-theme' ),
+			) );
+		}
+
+		$variation = wc_get_product( $variation_id );
+		if ( ! $variation || (int) $variation->get_parent_id() !== (int) $product_id ) {
+			wp_send_json_error( array(
+				'message' => __( 'Selected product variation is invalid.', 'sansaree-theme' ),
+			) );
+		}
+
+		$stock_target = $variation;
+
+		if ( isset( $_POST['variation'] ) && is_array( $_POST['variation'] ) ) {
+			foreach ( wp_unslash( $_POST['variation'] ) as $attr_key => $attr_val ) {
+				$clean_key = sanitize_key( $attr_key );
+				if ( 0 === strpos( $clean_key, 'attribute_' ) ) {
+					$variation_data[ $clean_key ] = sanitize_text_field( $attr_val );
+				}
+			}
+		}
 	}
 
-	if ( ! $product->is_purchasable() ) {
+	if ( ! $stock_target->is_purchasable() ) {
 		wp_send_json_error( array( 'message' => __( 'This product is not available for purchase.', 'sansaree-theme' ) ) );
 	}
 
-	if ( ! $product->is_in_stock() ) {
+	if ( ! $stock_target->is_in_stock() ) {
 		wp_send_json_error( array( 'message' => __( 'This product is currently out of stock.', 'sansaree-theme' ) ) );
 	}
 
 	// 4. Validate stock quantity
-	if ( $product->managing_stock() && ! $product->backorders_allowed() ) {
-		$stock_quantity = $product->get_stock_quantity();
+	if ( $stock_target->managing_stock() && ! $stock_target->backorders_allowed() ) {
+		$stock_quantity = $stock_target->get_stock_quantity();
 		if ( null !== $stock_quantity && $quantity > $stock_quantity ) {
 			wp_send_json_error( array(
 				'message' => sprintf(
@@ -881,7 +906,7 @@ function sansaree_quick_buy_now() {
 		}
 	}
 
-	if ( ! $product->has_enough_stock( $quantity ) ) {
+	if ( ! $stock_target->has_enough_stock( $quantity ) ) {
 		wp_send_json_error( array(
 			'message' => __( 'There is not enough stock to fulfill this quantity.', 'sansaree-theme' ),
 		) );
@@ -891,7 +916,9 @@ function sansaree_quick_buy_now() {
 	WC()->cart->empty_cart();
 
 	// 6. Add selected product with quantity to cart
-	$cart_item_key = WC()->cart->add_to_cart( $product_id, $quantity );
+	$cart_item_key = $variation_id
+		? WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation_data )
+		: WC()->cart->add_to_cart( $product_id, $quantity );
 
 	if ( false === $cart_item_key ) {
 		wp_send_json_error( array( 'message' => __( 'Could not add product to cart. Please try again.', 'sansaree-theme' ) ) );
@@ -907,6 +934,40 @@ function sansaree_quick_buy_now() {
 }
 add_action( 'wp_ajax_sansaree_quick_buy_now',        'sansaree_quick_buy_now' );
 add_action( 'wp_ajax_nopriv_sansaree_quick_buy_now', 'sansaree_quick_buy_now' );
+
+/**
+ * Render Buy Now button below the Add to Cart button on single product pages.
+ */
+function sansaree_single_product_buy_now_button() {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		return;
+	}
+
+	global $product;
+	if ( ! is_a( $product, WC_Product::class ) || ! $product->is_purchasable() ) {
+		return;
+	}
+
+	if ( $product->is_type( 'external' ) || $product->is_type( 'grouped' ) ) {
+		return;
+	}
+
+	if ( $product->is_type( 'simple' ) && ! $product->is_in_stock() ) {
+		return;
+	}
+	?>
+	<div class="sansaree-single-buy-now-wrap">
+		<button type="button"
+			id="sansaree-single-buy-now-btn"
+			class="sansaree-single-buy-now-btn"
+			data-product-id="<?php echo esc_attr( $product->get_id() ); ?>">
+			<span><?php esc_html_e( 'Buy Now', 'sansaree-theme' ); ?></span>
+		</button>
+		<div class="sansaree-single-buy-now-msg" role="alert" aria-live="polite"></div>
+	</div>
+	<?php
+}
+add_action( 'woocommerce_after_add_to_cart_button', 'sansaree_single_product_buy_now_button', 20 );
 
 /**
  * AJAX handler — Quick View Product Data
