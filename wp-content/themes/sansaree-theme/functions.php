@@ -1,0 +1,837 @@
+<?php
+/**
+ * sansaree-theme functions and definitions
+ *
+ * @link https://developer.wordpress.org/themes/basics/theme-functions/
+ *
+ * @package sansaree-theme
+ */
+
+if (!defined('_S_VERSION')) {
+	// Replace the version number of the theme on each release.
+	define('_S_VERSION', '1.0.0');
+}
+
+/**
+ * Sets up theme defaults and registers support for various WordPress features.
+ *
+ * Note that this function is hooked into the after_setup_theme hook, which
+ * runs before the init hook. The init hook is too late for some features, such
+ * as indicating support for post thumbnails.
+ */
+function sansaree_theme_setup()
+{
+	/*
+	 * Make theme available for translation.
+	 * Translations can be filed in the /languages/ directory.
+	 * If you're building a theme based on sansaree-theme, use a find and replace
+	 * to change 'sansaree-theme' to the name of your theme in all the template files.
+	 */
+	load_theme_textdomain('sansaree-theme', get_template_directory() . '/languages');
+
+	// Add default posts and comments RSS feed links to head.
+	add_theme_support('automatic-feed-links');
+
+	/*
+	 * Let WordPress manage the document title.
+	 * By adding theme support, we declare that this theme does not use a
+	 * hard-coded <title> tag in the document head, and expect WordPress to
+	 * provide it for us.
+	 */
+	add_theme_support('title-tag');
+
+	/*
+	 * Enable support for Post Thumbnails on posts and pages.
+	 *
+	 * @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
+	 */
+	add_theme_support('post-thumbnails');
+
+	// This theme uses wp_nav_menu() in one location.
+	register_nav_menus(
+		array(
+			'menu-1' => esc_html__('Primary', 'sansaree-theme'),
+			'header-menu' => esc_html__('Header Menu', 'sansaree-theme'),
+			'footer-menu' => esc_html__('Footer Menu', 'sansaree-theme'),
+		)
+	);
+
+	/*
+	 * Switch default core markup for search form, comment form, and comments
+	 * to output valid HTML5.
+	 */
+	add_theme_support(
+		'html5',
+		array(
+			'search-form',
+			'comment-form',
+			'comment-list',
+			'gallery',
+			'caption',
+			'style',
+			'script',
+		)
+	);
+
+	// Set up the WordPress core custom background feature.
+	add_theme_support(
+		'custom-background',
+		apply_filters(
+			'sansaree_theme_custom_background_args',
+			array(
+				'default-color' => 'ffffff',
+				'default-image' => '',
+			)
+		)
+	);
+
+	// Add theme support for selective refresh for widgets.
+	add_theme_support('customize-selective-refresh-widgets');
+
+	/**
+	 * Add support for core custom logo.
+	 *
+	 * @link https://codex.wordpress.org/Theme_Logo
+	 */
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height' => 250,
+			'width' => 250,
+			'flex-width' => true,
+			'flex-height' => true,
+		)
+	);
+}
+add_action('after_setup_theme', 'sansaree_theme_setup');
+
+/**
+ * Set the content width in pixels, based on the theme's design and stylesheet.
+ *
+ * Priority 0 to make it available to lower priority callbacks.
+ *
+ * @global int $content_width
+ */
+function sansaree_theme_content_width()
+{
+	$GLOBALS['content_width'] = apply_filters('sansaree_theme_content_width', 640);
+}
+add_action('after_setup_theme', 'sansaree_theme_content_width', 0);
+
+/**
+ * Register widget area.
+ *
+ * @link https://developer.wordpress.org/themes/functionality/sidebars/#registering-a-sidebar
+ */
+function sansaree_theme_widgets_init()
+{
+	register_sidebar(
+		array(
+			'name' => esc_html__('Sidebar', 'sansaree-theme'),
+			'id' => 'sidebar-1',
+			'description' => esc_html__('Add widgets here.', 'sansaree-theme'),
+			'before_widget' => '<section id="%1$s" class="widget %2$s">',
+			'after_widget' => '</section>',
+			'before_title' => '<h2 class="widget-title">',
+			'after_title' => '</h2>',
+		)
+	);
+}
+add_action('widgets_init', 'sansaree_theme_widgets_init');
+
+/**
+ * Enqueue scripts and styles.
+ */
+function sansaree_theme_scripts()
+{
+	wp_enqueue_style('sansaree-theme-style', get_stylesheet_uri(), array(), _S_VERSION);
+	wp_style_add_data('sansaree-theme-style', 'rtl', 'replace');
+
+	// Fonts
+	wp_enqueue_style('sansaree-fonts', get_stylesheet_directory_uri() . '/fonts/fonts.css', array(), _S_VERSION);
+	wp_enqueue_style('sansaree-font-icons', get_stylesheet_directory_uri() . '/fonts/font-icons.css', array(), _S_VERSION);
+
+	// Vendor CSS
+	wp_enqueue_style('sansaree-bootstrap', get_stylesheet_directory_uri() . '/css/bootstrap.min.css', array(), _S_VERSION);
+	wp_enqueue_style('sansaree-swiper', get_stylesheet_directory_uri() . '/css/swiper-bundle.min.css', array(), _S_VERSION);
+	wp_enqueue_style('sansaree-animate', get_stylesheet_directory_uri() . '/css/animate.css', array(), _S_VERSION);
+
+	// Main stylesheet
+	wp_enqueue_style('sansaree-styles', get_stylesheet_directory_uri() . '/css/styles.css', array(), _S_VERSION);
+
+	// Font Awesome (external)
+	wp_enqueue_style('sansaree-font-awesome', 'https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css', array(), '4.7.0');
+
+	wp_enqueue_script('sansaree-theme-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true);
+
+	// Vendor JS (footer)
+	wp_enqueue_script('sansaree-bootstrap-js', get_stylesheet_directory_uri() . '/js/bootstrap.min.js', array(), _S_VERSION, true);
+	wp_enqueue_script('sansaree-jquery', get_template_directory_uri() . '/js/jquery.min.js', array(), _S_VERSION, true);
+	wp_enqueue_script('sansaree-swiper-js', get_stylesheet_directory_uri() . '/js/swiper-bundle.min.js', array(), _S_VERSION, true);
+	wp_enqueue_script('sansaree-carousel', get_stylesheet_directory_uri() . '/js/carousel.js', array('sansaree-swiper-js'), _S_VERSION, true);
+	wp_enqueue_script('sansaree-bootstrap-select', get_stylesheet_directory_uri() . '/js/bootstrap-select.min.js', array('jquery'), _S_VERSION, true);
+	wp_enqueue_script('sansaree-lazysize', get_stylesheet_directory_uri() . '/js/lazysize.min.js', array(), _S_VERSION, true);
+	wp_enqueue_script('sansaree-wow', get_stylesheet_directory_uri() . '/js/wow.min.js', array(), _S_VERSION, true);
+	wp_enqueue_script('sansaree-multiple-modal', get_stylesheet_directory_uri() . '/js/multiple-modal.js', array('jquery'), _S_VERSION, true);
+	wp_enqueue_script('sansaree-main', get_stylesheet_directory_uri() . '/js/main.js', array('jquery'), _S_VERSION, true);
+
+	// Expose admin-ajax.php URL to all front-end scripts.
+	wp_localize_script('sansaree-main', 'sansaree_ajax', array(
+		'ajax_url'          => admin_url('admin-ajax.php'),
+		'quick_add_nonce'   => wp_create_nonce('sansaree_quick_add_nonce'),
+		'currency_symbol'   => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
+	));
+
+	// Enqueue Load More and Quick Add handlers only on the Homepage custom template.
+	if (is_page_template('custom-template.php/homepage.php')) {
+		wp_enqueue_script(
+			'sansaree-homepage-loadmore',
+			get_stylesheet_directory_uri() . '/js/homepage-loadmore.js',
+			array('jquery', 'sansaree-main'),
+			_S_VERSION,
+			true
+		);
+		wp_enqueue_script(
+			'sansaree-quick-add',
+			get_stylesheet_directory_uri() . '/js/quick-add.js',
+			array('jquery', 'sansaree-main'),
+			_S_VERSION,
+			true
+		);
+	}
+
+	if (is_singular() && comments_open() && get_option('thread_comments')) {
+		wp_enqueue_script('comment-reply');
+	}
+
+	// Ensure WooCommerce cart fragments script is loaded site-wide for live AJAX cart updates
+	if (class_exists('WooCommerce')) {
+		wp_enqueue_script('wc-cart-fragments');
+	}
+}
+add_action('wp_enqueue_scripts', 'sansaree_theme_scripts');
+
+/**
+ * Implement the Custom Header feature.
+ */
+require get_template_directory() . '/inc/custom-header.php';
+
+/**
+ * Custom template tags for this theme.
+ */
+require get_template_directory() . '/inc/template-tags.php';
+
+/**
+ * Functions which enhance the theme by hooking into WordPress.
+ */
+require get_template_directory() . '/inc/template-functions.php';
+
+/**
+ * Customizer additions.
+ */
+require get_template_directory() . '/inc/customizer.php';
+
+/**
+ * Load Jetpack compatibility file.
+ */
+if (defined('JETPACK__VERSION')) {
+	require get_template_directory() . '/inc/jetpack.php';
+}
+
+/**
+ * Load Theme Options (ACF PRO fallback to Native WP Admin Settings).
+ */
+require get_template_directory() . '/inc/theme-options.php';
+
+/**
+ * Custom Post Type for Home Slider
+ */
+
+function create_home_slider_cpt()
+{
+
+	$args = array(
+		'labels' => array(
+			'name' => 'Home Sliders',
+			'singular_name' => 'Home Slider'
+		),
+		'public' => true,
+		'menu_icon' => 'dashicons-images-alt2',
+		'supports' => array(
+			'title',
+			'thumbnail',
+			'page-attributes'
+		),
+		'show_in_rest' => true,
+		'has_archive' => false,
+	);
+
+	register_post_type('home_slider', $args);
+}
+
+add_action('init', 'create_home_slider_cpt');
+
+
+/**
+ * Custom Post Type for Announcements
+ */
+
+function create_announcements_cpt()
+{
+
+	$args = array(
+		'labels' => array(
+			'name' => 'Announcements',
+			'singular_name' => 'Announcement'
+		),
+		'public' => true,
+		'menu_icon' => 'dashicons-megaphone',
+		'supports' => array(
+			'title',
+			// 'editor',
+			// 'thumbnail',
+			// 'page-attributes'
+		),
+		'show_in_rest' => true,
+		'has_archive' => false,
+	);
+
+	register_post_type('announcements', $args);
+}
+
+add_action('init', 'create_announcements_cpt');
+
+/**
+ * Dynamically inject WooCommerce product categories (and their children)
+ * as sub-menu items under the top-level "Shop" menu item.
+ */
+add_filter('wp_nav_menu_objects', 'sansaree_inject_categories_under_shop', 10, 2);
+
+function sansaree_inject_categories_under_shop($items, $args)
+{
+	// Only run on our header menu
+	if (!isset($args->theme_location) || $args->theme_location !== 'header-menu') {
+		return $items;
+	}
+
+	// Find the "Shop" top-level menu item
+	$shop_item = null;
+	$shop_db_id = null;
+	foreach ($items as $item) {
+		if (strtolower(trim($item->title)) === 'shop' && (int) $item->menu_item_parent === 0) {
+			$shop_item = $item;
+			$shop_db_id = (int) $item->db_id;
+			break;
+		}
+	}
+
+	if (!$shop_db_id) {
+		return $items; // No "Shop" item found — leave menu untouched
+	}
+
+	// Determine taxonomy: prefer WooCommerce product_cat, fallback to category
+	$taxonomy = taxonomy_exists('product_cat') ? 'product_cat' : 'category';
+
+	// Resolve IDs to exclude by slug — slugs are always lowercase/canonical,
+	// unlike names which vary by locale ('Uncategorized' vs 'Uncategorised').
+	$excluded_ids = array();
+	foreach (array('uncategorized', 'uncategorised') as $slug) {
+		$t = get_term_by('slug', $slug, $taxonomy);
+		if ($t && !is_wp_error($t)) {
+			$excluded_ids[] = $t->term_id;
+		}
+	}
+
+	// Fetch top-level categories
+	$top_cats = get_terms(array(
+		'taxonomy' => $taxonomy,
+		'parent' => 0,
+		'hide_empty' => false,
+		'orderby' => 'name',
+		'order' => 'ASC',
+		'exclude' => $excluded_ids,
+	));
+
+	if (is_wp_error($top_cats) || empty($top_cats)) {
+		return $items;
+	}
+
+	// Build injected items — use a high fake ID range to avoid collisions
+	$fake_id = 90000;
+	$injected = array();
+
+	foreach ($top_cats as $cat) {
+		// Fetch children of this category
+		$child_cats = get_terms(array(
+			'taxonomy' => $taxonomy,
+			'parent' => $cat->term_id,
+			'hide_empty' => false,
+			'orderby' => 'name',
+			'order' => 'ASC',
+			'exclude' => $excluded_ids,
+		));
+		$has_children = (!is_wp_error($child_cats) && !empty($child_cats));
+
+		$parent_fake_id = $fake_id;
+		$cat_item = sansaree_make_menu_item($fake_id, $shop_db_id, $cat, $taxonomy);
+		$injected[] = $cat_item;
+		$fake_id++;
+
+		if ($has_children) {
+			foreach ($child_cats as $child_cat) {
+				$injected[] = sansaree_make_menu_item($fake_id, $parent_fake_id, $child_cat, $taxonomy);
+				$fake_id++;
+			}
+		}
+	}
+
+	// Insert all injected items right after the Shop menu item
+	$result = array();
+	foreach ($items as $item) {
+		$result[] = $item;
+		if ((int) $item->db_id === $shop_db_id) {
+			foreach ($injected as $injected_item) {
+				$result[] = $injected_item;
+			}
+		}
+	}
+
+	return $result;
+}
+
+/**
+ * Helper: build a stdClass menu item from a WP_Term for use in the nav walker.
+ */
+function sansaree_make_menu_item($db_id, $parent_db_id, WP_Term $term, $taxonomy)
+{
+	$item = new stdClass();
+	$item->ID = $db_id;
+	$item->db_id = $db_id;
+	$item->menu_item_parent = $parent_db_id;
+	$item->object_id = $term->term_id;
+	$item->object = $taxonomy;
+	$item->type = 'taxonomy';
+	$item->type_label = 'Category';
+	$item->title = $term->name;
+	$item->url = get_term_link($term);
+	$item->target = '';
+	$item->attr_title = '';
+	$item->description = $term->description;
+	$item->classes = array('menu-item', 'menu-item-type-taxonomy', 'menu-item-object-' . $taxonomy);
+	$item->xfn = '';
+	$item->current = false;
+	$item->current_item_ancestor = false;
+	$item->current_item_parent = false;
+	$item->post_parent = 0;
+	return $item;
+}
+
+
+/**
+ * Custom Walker for the Header Navigation Menu.
+ * Outputs the theme's exact HTML structure:
+ *  - Top-level: <li class="menu-item [position-relative]">
+ *  - Submenus:  <div class="sub-menu submenu-default"><ul class="menu-list">
+ *  - Nested:    <li class="menu-item-2"> with another sub-menu layer
+ */
+class Sansaree_Walker_Nav_Menu extends Walker_Nav_Menu
+{
+	/** @var int Track depth for class decisions */
+
+	// Opening <li>
+	public function start_el(&$output, $data_object, $depth = 0, $args = null, $current_object_id = 0)
+	{
+		$item = $data_object;
+		$has_children = $args->walker->has_children;
+		$classes = empty($item->classes) ? array() : (array) $item->classes;
+
+		if ($depth === 0) {
+			$li_class = 'menu-item' . ($has_children ? ' position-relative' : '');
+			$output .= '<li class="' . esc_attr($li_class) . '">';
+
+			$atts = array();
+			$atts['href'] = !empty($item->url) ? $item->url : '#';
+			$atts['class'] = 'item-link';
+			if (!empty($item->target))
+				$atts['target'] = $item->target;
+			if (!empty($item->xfn))
+				$atts['rel'] = $item->xfn;
+
+			$attr_str = '';
+			foreach ($atts as $attr => $value) {
+				$attr_str .= ' ' . $attr . '="' . esc_attr($value) . '"';
+			}
+
+			$title = apply_filters('nav_menu_item_title', $item->title, $item, $args, $depth);
+			$arrow = $has_children ? '<i class="icon icon-arrow-down"></i>' : '';
+			$output .= '<a' . $attr_str . '>' . esc_html($title) . $arrow . '</a>';
+		} else {
+			// Deeper levels
+			$li_class = $has_children ? 'menu-item-2' : '';
+			$output .= '<li' . ($li_class ? ' class="' . esc_attr($li_class) . '"' : '') . '>';
+
+			$atts = array();
+			$atts['href'] = !empty($item->url) ? $item->url : '#';
+			$atts['class'] = 'menu-link-text link text_black-2' . ($has_children ? '' : ' position-relative');
+			if (!empty($item->target))
+				$atts['target'] = $item->target;
+			if (!empty($item->xfn))
+				$atts['rel'] = $item->xfn;
+
+			$attr_str = '';
+			foreach ($atts as $attr => $value) {
+				$attr_str .= ' ' . $attr . '="' . esc_attr($value) . '"';
+			}
+
+			$title = apply_filters('nav_menu_item_title', $item->title, $item, $args, $depth);
+			$output .= '<a' . $attr_str . '>' . esc_html($title) . '</a>';
+		}
+	}
+
+	// Closing </li>
+	public function end_el(&$output, $data_object, $depth = 0, $args = null)
+	{
+		$output .= '</li>';
+	}
+
+	// Opening submenu wrapper
+	public function start_lvl(&$output, $depth = 0, $args = null)
+	{
+		$output .= '<div class="sub-menu submenu-default"><ul class="menu-list">';
+	}
+
+	// Closing submenu wrapper
+	public function end_lvl(&$output, $depth = 0, $args = null)
+	{
+		$output .= '</ul></div>';
+	}
+}
+
+
+/**
+ * AJAX handler — Load More Products (Homepage)
+ *
+ * Replicates the same WP_Query args used on the homepage and returns
+ * the next page of product card HTML as JSON.
+ *
+ * Hooked for both authenticated and guest (nopriv) requests.
+ */
+function sansaree_load_more_products()
+{
+	// Security: verify the nonce sent from the front-end.
+	check_ajax_referer('load_more_products', 'nonce');
+
+	$paged = isset($_POST['page']) ? absint($_POST['page']) : 1;
+
+	$args = array(
+		'post_type'      => 'product',
+		'posts_per_page' => 4,
+		'post_status'    => 'publish',
+		'paged'          => $paged,
+		'tax_query'      => array(
+			'relation' => 'AND',
+			array(
+				'taxonomy' => 'product_cat',
+				'field'    => 'slug',
+				'terms'    => 'sarees',
+			),
+			array(
+				'taxonomy' => 'product_tag',
+				'field'    => 'slug',
+				'terms'    => 'new',
+			),
+		),
+		'meta_key'  => '_stock',
+		'orderby'   => 'meta_value',
+		'order'     => 'DESC',
+		'meta_query' => array(
+			array(
+				'key'     => '_stock_status',
+				'value'   => 'instock',
+				'compare' => '=',
+			),
+		),
+	);
+
+	$products = new WP_Query($args);
+	$html     = '';
+
+	if ($products->have_posts()) {
+		while ($products->have_posts()) {
+			$products->the_post();
+
+			global $product;
+
+			$main_image_url = get_the_post_thumbnail_url($product->get_id(), 'woocommerce_thumbnail');
+			if (!$main_image_url) {
+				$main_image_url = wc_placeholder_img_src('woocommerce_thumbnail');
+			}
+
+			$gallery_image_ids = $product->get_gallery_image_ids();
+			$has_hover_img    = !empty($gallery_image_ids) && !empty($gallery_image_ids[0]);
+			$hover_image_url  = $has_hover_img
+				? wp_get_attachment_image_url($gallery_image_ids[0], 'woocommerce_thumbnail')
+				: '';
+
+			$card_class = 'card-product fl-item' . (!$has_hover_img ? ' none-hover' : '');
+
+			ob_start();
+			?>
+			<div class="<?php echo esc_attr($card_class); ?>" style="display: block;">
+				<div class="card-product-wrapper">
+					<a href="<?php the_permalink(); ?>" class="product-img">
+						<img class="img-product lazyload"
+							data-src="<?php echo esc_url($main_image_url); ?>"
+							src="<?php echo esc_url($main_image_url); ?>"
+							alt="<?php echo esc_attr(get_the_title()); ?>">
+						<?php if ($has_hover_img) : ?>
+							<img class="img-hover lazyload"
+								data-src="<?php echo esc_url($hover_image_url); ?>"
+								src="<?php echo esc_url($hover_image_url); ?>"
+								alt="<?php echo esc_attr(get_the_title()); ?>">
+						<?php endif; ?>
+					</a>
+					<div class="list-product-btn">
+						<a href="#quick_add"
+							data-bs-toggle="modal"
+							class="box-icon bg_white quick-add tf-btn-loading"
+							data-product-id="<?php echo esc_attr( $product->get_id() ); ?>"
+							data-product-title="<?php echo esc_attr( get_the_title() ); ?>"
+							data-product-price="<?php echo esc_attr( $product->get_price() ); ?>"
+							data-product-image="<?php echo esc_url( $main_image_url ); ?>"
+							data-product-url="<?php echo esc_url( get_permalink() ); ?>"
+							data-product-stock="<?php echo esc_attr( $product->get_stock_quantity() ); ?>">
+							<span class="icon icon-bag"></span>
+							<span class="tooltip">Quick Add</span>
+						</a>
+						<a href="#" class="box-icon bg_white wishlist btn-icon-action">
+							<span class="icon icon-heart"></span>
+							<span class="tooltip">Add to Wishlist</span>
+							<span class="icon icon-delete"></span>
+						</a>
+						<a href="#quick_view" data-bs-toggle="modal" class="box-icon bg_white quickview tf-btn-loading">
+							<span class="icon icon-view"></span>
+							<span class="tooltip">Quick View</span>
+						</a>
+					</div>
+				</div>
+				<div class="card-product-info">
+					<a href="<?php the_permalink(); ?>" class="title link">
+						<?php the_title(); ?>
+					</a>
+					<span class="price">
+						<span class="old-price">
+							<?php echo wc_price($product->get_regular_price()); ?>
+						</span>
+						<?php echo wc_price($product->get_price()); ?>
+					</span>
+				</div>
+			</div>
+			<?php
+			$html .= ob_get_clean();
+		}
+		wp_reset_postdata();
+	}
+
+	if (empty($html)) {
+		wp_send_json_error(array('message' => 'No more products found.'));
+	}
+
+	wp_send_json_success(array(
+		'html'      => $html,
+		'max_pages' => (int) $products->max_num_pages,
+	));
+}
+add_action('wp_ajax_load_more_products',        'sansaree_load_more_products');
+add_action('wp_ajax_nopriv_load_more_products', 'sansaree_load_more_products');
+
+/**
+ * AJAX handler — Quick Add to Cart
+ *
+ * Validates the product, adds the requested quantity to the WooCommerce
+ * session cart, and returns updated mini-cart fragments so the header
+ * cart drawer refreshes without a full page reload.
+ *
+ * Hooked for both authenticated and guest (nopriv) requests.
+ */
+function sansaree_quick_add_to_cart() {
+
+	// 1. Security — verify nonce
+	check_ajax_referer( 'sansaree_quick_add_nonce', 'nonce' );
+
+	// 2. Sanitise inputs
+	$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
+	$quantity   = isset( $_POST['quantity'] )   ? absint( $_POST['quantity'] )   : 1;
+
+	if ( ! $product_id ) {
+		wp_send_json_error( array( 'message' => __( 'Invalid product.', 'sansaree-theme' ) ) );
+	}
+
+	if ( $quantity < 1 ) {
+		$quantity = 1;
+	}
+
+	// 3. Load and validate the product
+	$product = wc_get_product( $product_id );
+
+	if ( ! $product ) {
+		wp_send_json_error( array( 'message' => __( 'Product not found.', 'sansaree-theme' ) ) );
+	}
+
+	if ( $product->is_type( 'variable' ) ) {
+		wp_send_json_error( array(
+			'message' => __( 'Please select product options from the product page.', 'sansaree-theme' ),
+		) );
+	}
+
+	if ( ! $product->is_purchasable() ) {
+		wp_send_json_error( array( 'message' => __( 'This product is not available for purchase.', 'sansaree-theme' ) ) );
+	}
+
+	if ( ! $product->is_in_stock() ) {
+		wp_send_json_error( array( 'message' => __( 'This product is out of stock.', 'sansaree-theme' ) ) );
+	}
+
+	// 4. Add to cart
+	$cart_item_key = WC()->cart->add_to_cart( $product_id, $quantity );
+
+	if ( false === $cart_item_key ) {
+		// WooCommerce will have queued a notice; surface a generic message.
+		wp_send_json_error( array( 'message' => __( 'Could not add product to cart. Please try again.', 'sansaree-theme' ) ) );
+	}
+
+	// 5. Recalculate totals and build mini-cart fragment
+	WC()->cart->calculate_totals();
+
+	ob_start();
+	woocommerce_mini_cart();
+	$mini_cart_html = ob_get_clean();
+
+	$cart_count = WC()->cart->get_cart_contents_count();
+
+	$fragments = array(
+		'.widget_shopping_cart_content' =>
+			'<div class="widget_shopping_cart_content">' . $mini_cart_html . '</div>',
+		'span.header-cart-count' =>
+			'<span class="count-box header-cart-count">' . esc_html( $cart_count ) . '</span>',
+		'.toolbar-cart-count' =>
+			'<div class="toolbar-count toolbar-cart-count">' . esc_html( $cart_count ) . '</div>',
+	);
+
+	wp_send_json_success( array(
+		'fragments'  => $fragments,
+		'cart_count' => $cart_count,
+		'cart_total' => WC()->cart->get_cart_total(),
+	) );
+}
+add_action( 'wp_ajax_sansaree_quick_add_to_cart',        'sansaree_quick_add_to_cart' );
+add_action( 'wp_ajax_nopriv_sansaree_quick_add_to_cart', 'sansaree_quick_add_to_cart' );
+
+/**
+ * AJAX handler — Quick Buy Now
+ *
+ * Validates product and stock availability for the requested quantity,
+ * clears any existing cart items to ensure only the selected product/quantity
+ * is present, adds the item, and returns the WooCommerce checkout redirect URL.
+ *
+ * Hooked for both authenticated and guest (nopriv) requests.
+ */
+function sansaree_quick_buy_now() {
+
+	// 1. Security — verify nonce
+	check_ajax_referer( 'sansaree_quick_add_nonce', 'nonce' );
+
+	// 2. Sanitise inputs
+	$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
+	$quantity   = isset( $_POST['quantity'] )   ? absint( $_POST['quantity'] )   : 1;
+
+	if ( ! $product_id ) {
+		wp_send_json_error( array( 'message' => __( 'Invalid product.', 'sansaree-theme' ) ) );
+	}
+
+	if ( $quantity < 1 ) {
+		$quantity = 1;
+	}
+
+	// 3. Load and validate the product
+	$product = wc_get_product( $product_id );
+
+	if ( ! $product ) {
+		wp_send_json_error( array( 'message' => __( 'Product not found.', 'sansaree-theme' ) ) );
+	}
+
+	if ( $product->is_type( 'variable' ) ) {
+		wp_send_json_error( array(
+			'message' => __( 'Please select product options from the product page.', 'sansaree-theme' ),
+		) );
+	}
+
+	if ( ! $product->is_purchasable() ) {
+		wp_send_json_error( array( 'message' => __( 'This product is not available for purchase.', 'sansaree-theme' ) ) );
+	}
+
+	if ( ! $product->is_in_stock() ) {
+		wp_send_json_error( array( 'message' => __( 'This product is currently out of stock.', 'sansaree-theme' ) ) );
+	}
+
+	// 4. Validate stock quantity
+	if ( $product->managing_stock() && ! $product->backorders_allowed() ) {
+		$stock_quantity = $product->get_stock_quantity();
+		if ( null !== $stock_quantity && $quantity > $stock_quantity ) {
+			wp_send_json_error( array(
+				'message' => sprintf(
+					/* translators: %d: Available stock quantity */
+					_n( 'Only %d item available in stock.', 'Only %d items available in stock.', $stock_quantity, 'sansaree-theme' ),
+					$stock_quantity
+				),
+			) );
+		}
+	}
+
+	if ( ! $product->has_enough_stock( $quantity ) ) {
+		wp_send_json_error( array(
+			'message' => __( 'There is not enough stock to fulfill this quantity.', 'sansaree-theme' ),
+		) );
+	}
+
+	// 5. Empty existing cart so checkout has ONLY the selected product & quantity
+	WC()->cart->empty_cart();
+
+	// 6. Add selected product with quantity to cart
+	$cart_item_key = WC()->cart->add_to_cart( $product_id, $quantity );
+
+	if ( false === $cart_item_key ) {
+		wp_send_json_error( array( 'message' => __( 'Could not add product to cart. Please try again.', 'sansaree-theme' ) ) );
+	}
+
+	// 7. Recalculate totals
+	WC()->cart->calculate_totals();
+
+	// 8. Return checkout redirect URL
+	wp_send_json_success( array(
+		'redirect_url' => wc_get_checkout_url(),
+	) );
+}
+add_action( 'wp_ajax_sansaree_quick_buy_now',        'sansaree_quick_buy_now' );
+add_action( 'wp_ajax_nopriv_sansaree_quick_buy_now', 'sansaree_quick_buy_now' );
+
+/**
+ * Live update header and mobile cart counts via WooCommerce cart fragments.
+ *
+ * @param array $fragments Existing fragments.
+ * @return array Modified fragments.
+ */
+function sansaree_cart_count_fragments( $fragments ) {
+	$count = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_contents_count() : 0;
+
+	// Desktop header cart count
+	$fragments['span.header-cart-count'] = '<span class="count-box header-cart-count">' . esc_html( $count ) . '</span>';
+
+	// Mobile toolbar cart count
+	$fragments['.toolbar-cart-count'] = '<div class="toolbar-count toolbar-cart-count">' . esc_html( $count ) . '</div>';
+
+	return $fragments;
+}
+add_filter( 'woocommerce_add_to_cart_fragments', 'sansaree_cart_count_fragments' );
+
+
