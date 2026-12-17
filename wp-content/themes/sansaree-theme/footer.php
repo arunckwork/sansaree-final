@@ -16,7 +16,7 @@
                                 <li>
                                     <?php
                                     $footer_about = function_exists('sansaree_get_option') ? sansaree_get_option('footer_about') : '';
-                                    $default_about = 'A modern kidswear brand blending comfort with timeless style. Crafted with care for playful days and special moments.';
+                                    $default_about = 'A modern fashion brand blending comfort with timeless style. Crafted with care for playful days and special moments.';
                                     $display_about = !empty(trim($footer_about)) ? $footer_about : $default_about;
                                     ?>
                                     <p><?php echo esc_html($display_about); ?></p>
@@ -161,7 +161,7 @@
         </a>
     </div>
 
-    <div class="toolbar-item">
+    <div class="toolbar-item d-none">
         <a href="#canvasSearch" data-bs-toggle="offcanvas" aria-controls="offcanvasLeft">
             <div class="toolbar-icon">
                 <i class="icon-search"></i>
@@ -169,7 +169,7 @@
             <div class="toolbar-label">Search</div>
         </a>
     </div>
-    <div class="toolbar-item">
+    <div class="toolbar-item d-none">
         <a href="#login" data-bs-toggle="modal">
             <div class="toolbar-icon">
                 <i class="icon-account"></i>
@@ -196,103 +196,42 @@
     <span class="icon-close icon-close-popup" data-bs-dismiss="offcanvas" aria-label="Close"></span>
     <div class="mb-canvas-content">
         <div class="mb-body">
-            <ul class="nav-ul-mb" id="wrapper-menu-navigation">
-
-                <li class="nav-mb-item">
-                    <a href="index.html" class="mb-menu-link">Home</a>
-                </li>
-
-                <li class="nav-mb-item">
-                    <a href="about-us.html" class="mb-menu-link">About</a>
-                </li>
-
-                <li class="nav-mb-item">
-                    <a href="shop-default.html" class="mb-menu-link">Shop</a>
-                </li>
-
-                <li class="nav-mb-item">
-                    <a href="about-us.html" class="mb-menu-link">Blog</a>
-                </li>
-
-                <li class="nav-mb-item">
-                    <a href="contact-1.html" class="mb-menu-link">Contact</a>
-                </li>
-
-
-
-                <li class="nav-mb-item">
-                    <a href="#dropdown-menu-four" class="collapsed mb-menu-link current" data-bs-toggle="collapse"
-                        aria-expanded="true" aria-controls="dropdown-menu-four">
-                        <span>Pages</span>
-                        <span class="btn-open-sub"></span>
-                    </a>
-                    <div id="dropdown-menu-four" class="collapse">
-                        <ul class="sub-nav-menu" id="sub-menu-navigation">
-                            <li><a href="index.html-nav-link">Home</a></li>
-                            <li><a href="about-us.html" class="sub-nav-link">About us</a></li>
-                            <!-- <li><a href="brands.html" class="sub-nav-link line-clamp">Brands<div class="demo-label"><span class="demo-new">New</span></div></a></li>
-                                <li><a href="brands-v2.html" class="sub-nav-link">Brands V2</a></li> -->
-                            <li><a href="contact-1.html" class="sub-nav-link">Contact 1</a></li>
-
-
-                            <li><a href="faq-2.html" class="sub-nav-link">FAQ</a></li>
-
-                            <!-- <li><a href="store-locations.html" class="sub-nav-link">Store locator</a></li> -->
-                            <!-- <li><a href="timeline.html" class="sub-nav-link line-clamp">Timeline<div class="demo-label"><span class="demo-new">New</span></div></a></li> -->
-                            <li><a href="view-cart.html" class="sub-nav-link line-clamp">View cart</a></li>
-                            <li><a href="checkout.html" class="sub-nav-link line-clamp">Check out</a></li>
-                            <li><a href="payment-confirmation.html" class="sub-nav-link line-clamp">Payment
-                                    Confirmation</a></li>
-                            <li><a href="payment-failure.html" class="sub-nav-link line-clamp">Payment Failure</a></li>
-                            <li><a href="#sub-account" class="sub-nav-link collapsed" data-bs-toggle="collapse"
-                                    aria-expanded="true" aria-controls="sub-account">
-                                    <span>My Account</span>
-                                    <span class="btn-open-sub"></span>
-                                </a>
-                                <div id="sub-account" class="collapse">
-                                    <ul class="sub-nav-menu sub-menu-level-2">
-                                        <li><a href="my-account.html" class="sub-nav-link">My account</a></li>
-                                        <li><a href="my-account-orders.html" class="sub-nav-link">My order</a></li>
-                                        <li><a href="my-account-orders-details.html" class="sub-nav-link">My order
-                                                details</a></li>
-                                        <li><a href="my-account-address.html" class="sub-nav-link">My address</a></li>
-                                        <li><a href="my-account-edit.html" class="sub-nav-link">My account details</a>
-                                        </li>
-                                        <li><a href="my-account-wishlist.html" class="sub-nav-link">My wishlist</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li><a href="invoice.html" class="sub-nav-link line-clamp">Invoice</a></li>
-                            <li><a href="404.html" class="sub-nav-link line-clamp">404</a></li>
-                        </ul>
-                    </div>
-
-                </li>
-
-
-
-
-
-            </ul>
+            <?php
+            wp_nav_menu(array(
+                'theme_location' => 'header-menu',
+                'menu_class' => 'nav-ul-mb',
+                'menu_id' => 'wrapper-menu-navigation',
+                'container' => false,
+                'walker' => new Sansaree_Mobile_Walker_Nav_Menu(),
+                'fallback_cb' => false,
+            ));
+            ?>
             <div class="mb-other-content">
-                <div class="d-flex group-icon">
-                    <a href="home-search.html" class="site-nav-icon"><i class="icon icon-search"></i>Search</a>
-                </div>
+
+                <?php
+                $contact_page = get_page_by_path('contact-us');
+                $contact_url = $contact_page ? get_permalink($contact_page->ID) : home_url('/contact-us/');
+                ?>
                 <div class="mb-notice">
-                    <a href="contact-1.html" class="text-need">Need help ?</a>
+                    <a href="<?php echo esc_url($contact_url); ?>" class="text-need">Need help ?</a>
                 </div>
+                <?php
+                $mb_about = function_exists('sansaree_get_option') ? trim((string) sansaree_get_option('footer_about')) : '';
+                $mb_email = function_exists('sansaree_get_option') ? trim((string) sansaree_get_option('email')) : '';
+                $mb_phone = function_exists('sansaree_get_option') ? trim((string) sansaree_get_option('phone')) : '';
+
+                $display_mb_about = !empty($mb_about) ? $mb_about : 'A modern fashion brand blending comfort with timeless style. Crafted with care for playful days and special moments.';
+                $display_mb_email = !empty($mb_email) ? $mb_email : 'support@duabooo.com';
+                $display_mb_phone = !empty($mb_phone) ? $mb_phone : '(212) 555-1234';
+                ?>
                 <ul class="mb-info">
-                    <li>A modern kidswear brand blending comfort with timeless style. Crafted with care for playful days
-                        and special moments. </li>
-                    <li>Email: <b>support @duabooo.com</b></li>
-                    <li>Phone: <b>(212) 555-1234</b></li>
+                    <li><?php echo esc_html($display_mb_about); ?></li>
+                    <li>Email: <b><?php echo esc_html($display_mb_email); ?></b></li>
+                    <li>Phone: <b><?php echo esc_html($display_mb_phone); ?></b></li>
                 </ul>
             </div>
         </div>
-        <div class="mb-bottom">
-            <a href="login.html" class="site-nav-icon"><i class="icon icon-account"></i>Login</a>
 
-        </div>
     </div>
 </div>
 <!-- /mobile menu -->

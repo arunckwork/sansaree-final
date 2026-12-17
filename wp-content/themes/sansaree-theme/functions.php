@@ -624,6 +624,84 @@ class Sansaree_Walker_Nav_Menu extends Walker_Nav_Menu
 	}
 }
 
+/**
+ * Custom Walker for the Mobile Offcanvas Navigation Menu
+ *
+ * Outputs the exact markup expected by the mobile menu in footer.php:
+ *  - Top-level: <li class="nav-mb-item"> with <a class="mb-menu-link">
+ *  - Submenus:  <div id="mb-submenu-{id}" class="collapse"><ul class="sub-nav-menu">
+ */
+class Sansaree_Mobile_Walker_Nav_Menu extends Walker_Nav_Menu
+{
+	/** @var string Track current parent item ID for start_lvl */
+	private $current_submenu_id = '';
+
+	public function start_lvl(&$output, $depth = 0, $args = null)
+	{
+		$submenu_id = !empty($this->current_submenu_id) ? $this->current_submenu_id : 'mb-submenu-' . wp_unique_id();
+		$ul_class = ($depth === 0) ? 'sub-nav-menu' : 'sub-nav-menu sub-menu-level-' . ($depth + 1);
+		$output .= '<div id="' . esc_attr($submenu_id) . '" class="collapse"><ul class="' . esc_attr($ul_class) . '">';
+	}
+
+	public function end_lvl(&$output, $depth = 0, $args = null)
+	{
+		$output .= '</ul></div>';
+	}
+
+	public function start_el(&$output, $data_object, $depth = 0, $args = null, $current_object_id = 0)
+	{
+		$item = $data_object;
+		$has_children = !empty($args->walker->has_children);
+		$classes = empty($item->classes) ? array() : (array) $item->classes;
+		$is_current = in_array('current-menu-item', $classes, true) || in_array('current-menu-ancestor', $classes, true);
+		$title = apply_filters('nav_menu_item_title', $item->title, $item, $args, $depth);
+
+		$output .= ($depth === 0) ? '<li class="nav-mb-item">' : '<li>';
+
+		if ($has_children) {
+			$submenu_id = 'mb-submenu-' . $item->ID;
+			$this->current_submenu_id = $submenu_id;
+
+			$link_class = ($depth === 0) ? 'collapsed mb-menu-link' : 'sub-nav-link collapsed';
+			if ($is_current) {
+				$link_class .= ' current';
+			}
+
+			$output .= '<a href="#' . esc_attr($submenu_id) . '" class="' . esc_attr($link_class) . '" data-bs-toggle="collapse" aria-expanded="false" aria-controls="' . esc_attr($submenu_id) . '">';
+			$output .= '<span>' . esc_html($title) . '</span>';
+			$output .= '<span class="btn-open-sub"></span>';
+			$output .= '</a>';
+		} else {
+			$atts = array();
+			$atts['href'] = !empty($item->url) ? $item->url : '#';
+			$link_class = ($depth === 0) ? 'mb-menu-link' : 'sub-nav-link';
+			if ($is_current) {
+				$link_class .= ' current';
+			}
+			$atts['class'] = $link_class;
+
+			if (!empty($item->target)) {
+				$atts['target'] = $item->target;
+			}
+			if (!empty($item->xfn)) {
+				$atts['rel'] = $item->xfn;
+			}
+
+			$attr_str = '';
+			foreach ($atts as $attr => $value) {
+				$attr_str .= ' ' . $attr . '="' . esc_attr($value) . '"';
+			}
+
+			$output .= '<a' . $attr_str . '>' . esc_html($title) . '</a>';
+		}
+	}
+
+	public function end_el(&$output, $data_object, $depth = 0, $args = null)
+	{
+		$output .= '</li>';
+	}
+}
+
 
 /**
  * AJAX handler — Load More Products (Homepage)
